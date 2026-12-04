@@ -46,7 +46,7 @@ Twenty rows, each printing what it measured.
 | A11 | landmarks going missing and the skip link ceasing to be the first stop |
 | A12 | the metadata a search engine and a link unfolder actually read |
 | A13 | linking a repository that is not one of the five confirmed public sources |
-| A14 | publishing a phone number or a social profile |
+| A14 | a contact channel outside the approved set, which is one email and one WhatsApp number |
 | A15 | loading anything the repository did not ship |
 | A16 | presenting the synthetic dataset without labelling it synthetic |
 | A17 | an uncaught error during the driven interactions |
@@ -58,15 +58,16 @@ Twenty rows, each printing what it measured.
 
 Every digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes the five
 graded-source hashes, each evidence log's whole-file hash and the hash of every earlier section at the byte
-offset it was published at. It prints 18 rows and exits non-zero if any of them moves. The instrument was
-tested the same way as the others: an extra byte on the end of `evidence/live.log` reddens that file's
-whole-file row while its two section offsets stay green — which is exactly the distinction append-only is
-drawing, since a section that ends earlier is untouched by what follows it; one space added to `index.html`
-reddens the page row; and a deliberately wrong expected constant reddens its own row.
+offset it was published at. It prints 22 rows and exits non-zero if any of them moves. The instrument was
+tested the same way as the others, on a copy of the tree: an extra byte on the end of `evidence/live.log`
+reddens that file's whole-file row and nothing else, with all three earlier section offsets still green —
+which is exactly the distinction append-only is drawing, since a section that ends earlier is untouched by
+what follows it. One space added to `index.html` reddens the page row alone, and a deliberately wrong
+expected constant reddens its own row. Each arm exits 1 with 21 passes and 1 failure.
 
 ## Proving the assertions are not decoration
 
-A green harness says nothing about the harness, so `tools/mutation-matrix.py` builds 22 control copies
+A green harness says nothing about the harness, so `tools/mutation-matrix.py` builds 25 control copies
 under `tests/`, each re-introducing one real defect — the viewport tag dropped, the gutter set to zero,
 the toggle wired to nothing, a private repository linked as though it were public, a web font added —
 and requires the row that should catch it to go red on that copy.
@@ -82,55 +83,69 @@ one. One arm is knowingly out of reach and is recorded as such: the reveal obser
 after the dumped document is read, so an error thrown inside it would never reach A17, and no control
 was written that could not have reddened anything.
 
-The log is append-only, and since this round the *writer* enforces it: `tools/mutation-matrix.py` opens the
+The log is append-only, and the *writer* enforces it: `tools/mutation-matrix.py` opens the
 file in append mode, prints the size and sha256-16 of the bytes it preserved in the header of its own new
 section, and re-reads the file afterwards to confirm nothing below the old end-of-file moved — a run that
 did reports `REFUSED` instead of a log path. The guard exists because the writer used to truncate, and the
 third run below destroyed the two published sections until they were restored from the commit and the new
-section re-joined by hand. The append fix is proven against a copy of the joined file (the preserved prefix
-hashes unchanged), not by spending a fourth graded run on it.
+section re-joined by hand. The guard has since been exercised by a real fourth run rather than only against a
+copy: that run's own header records the preserved prefix as `11321 bytes, sha256 38c19d4a8a2343ee`, the three
+earlier offsets still hash to their published values after it, and the run printed
+`log: evidence\mutation-matrix.txt appended` instead of a `REFUSED` line.
 
-Three runs are on file, and each section begins with the exact bytes it graded. The first (whole file `3565`
+Four runs are on file, and each section begins with the exact bytes it graded. The first (whole file `3565`
 bytes, sha256-16 `3d1b68432dfbde93`) graded `index.html a8b33c92faa2d6fa`; the second — after two content
 edits, a corrected CI sentence on the CleanSheet card and a live-demo link on the Cognitive Performance Score
 card — graded `index.html dc6a92b62a4d6868`; the third — after the retail card narrowed its live-formula
-claim to the money figures and dropped SQL from its stack — graded `index.html 827c18f2f550d6af`. All three:
-baseline 20/20 at 1440×900 and 390×844, `_c0` 20/20 at both with no other row red, and **22/22 controls
-killed**, on an unchanged harness (`tests/check.html 418265aa4a6a858b`, `tools/verify.sh
-f23fce592dc71cf1`). The joined file is 11,321 bytes, sha256-16 `38c19d4a8a2343ee`; its first 3,565 bytes
-still hash to `3d1b68432dfbde93` and its first 7,375 to `0d545bf0be30b380`, so each earlier run is verifiable
+claim to the money figures and dropped SQL from its stack — graded `index.html 827c18f2f550d6af`; the fourth —
+after the approved WhatsApp number and the Ibida training entry went in and A14 became an allow-list — graded
+`index.html 98bb6792c6bc98c1`. The first three ran 22 controls on an unchanged harness
+(`tests/check.html 418265aa4a6a858b`, `tools/verify.sh f23fce592dc71cf1`) and killed **22/22**; the fourth ran
+three more against the rewritten row on `tests/check.html e3744a91073e0e55` and killed **25/25**. In all four,
+baseline 20/20 at 1440×900 and 390×844 and `_c0` 20/20 at both with no other row red. The joined file is
+15,465 bytes, sha256-16 `e8afa2907dc68330`; its first 3,565 bytes still hash to `3d1b68432dfbde93`, its first
+7,375 to `0d545bf0be30b380` and its first 11,321 to `38c19d4a8a2343ee`, so each earlier run is verifiable
 inside the newer one.
 
-Two controls reddened more than their own row in both runs (the disconnected toggle also took A06 and A20;
+Two controls reddened more than their own row in all four runs (the disconnected toggle also took A06 and A20;
 the renamed skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
-three-width harness run that the matrix baseline was compared against; it carries the same three dated runs
+three-width harness run that the matrix baseline was compared against; it carries the same four dated runs
 (first section 8,443 bytes / `ce82986cab0e1e8a`, joined through the second 17,016 bytes /
-`bc574b50a70fdcfa`, whole file 25,641 bytes / `a64662594bdb0138`, nine `SCORE 20/20` lines in all).
+`bc574b50a70fdcfa`, through the third 25,641 bytes / `a64662594bdb0138`, whole file 34,503 bytes /
+`b6cc21496d6c7557`, twelve `SCORE 20/20` lines in all).
 
 ## The deployed page is the page that was graded
 
 `tools/verify-live.sh` points the same harness at `https://john-nelsongreat.github.io/` instead of the
 working tree, and prints the sha256 of each served file beside the local one before it scores anything.
-Three runs are on `evidence/live.log`, append-only like the matrix log (first section 7,322 bytes /
-`2db02b372d98a005`, joined through the second 15,075 bytes / `885a5149c53b08f2`, whole file 22,737 bytes /
-`0a58db202ba38606`, six `SCORE 20/20` lines in all). All three: every served byte identical to the file the
-working-tree harness graded, the seven project images and the icon returned at their committed sizes, and
-**20/20 at 1440×900 and at 390×844** in a real browser over the network. The second run records the share
-image on its own line, because `og:image` is a `<meta>` the asset loop does not read: `assets/og-cover.jpg`
-served 63,945 bytes at the committed digest. The third run graded commit `0ecf73d`, whose page is the bytes
-every instrument in this repository cites (`index.html 827c18f2f550d6af`), and the evidence commit on top of
-it touches no file the browser loads — only the matrix writer, the logs and this page — so what that run
-measured is still what the site serves. That is the difference between "the repository is correct" and "what
-a visitor receives is correct" — a redirect, an uncommitted edit or a missing asset would move one of those
-numbers.
+Four runs are on `evidence/live.log`, append-only like the matrix log (first section 7,322 bytes /
+`2db02b372d98a005`, joined through the second 15,075 bytes / `885a5149c53b08f2`, through the third 22,737
+bytes / `0a58db202ba38606`, whole file 30,872 bytes / `d0701d608b38b952`, eight `SCORE 20/20` lines in all).
+All four: every served byte identical to the file the working-tree harness graded, the seven project images
+and the icon returned at their committed sizes, and **20/20 at 1440×900 and at 390×844** in a real browser
+over the network. The second run records the share image on its own line, because `og:image` is a `<meta>`
+the asset loop does not read: `assets/og-cover.jpg` served 63,945 bytes at the committed digest. The fourth
+records that line again with the hash on both sides — `a3ce8946eec298c7` served, `a3ce8946eec298c7` local.
+The third run graded commit `0ecf73d`, whose page was the bytes every instrument cited at the time
+(`index.html 827c18f2f550d6af`); the fourth graded commit `e065146`, whose page is what the site serves now
+(`index.html 98bb6792c6bc98c1`), and the evidence commit on top of it touches no file the browser loads —
+only the digest instrument, the logs and this page — so what that run measured is still what the site
+serves. That is the difference between "the repository is correct" and "what a visitor receives is correct"
+— a redirect, an uncommitted edit or a missing asset would move one of those numbers.
 
 ## Deliberate omissions, guarded rather than remembered
 
-- **No phone number.** It is on the CV and it was declined for this page. A14 asserts the *shape* (no
-  `tel:` link, no digit run of nine or more once spacing is removed — the longest on the page is four)
-  because writing the number into a published test file would publish the thing the row protects.
-- **No LinkedIn.** There is no LinkedIn profile for me to link; a row would be vacuous, and A14 refuses
-  one if it is ever added.
+- **Contact is a closed set, not a ban.** The page carries the two approved channels and nothing else: the
+  email address and one WhatsApp number (`wa.me/2348078709380`, added 2026-12-04 on the owner's
+  instruction — it had been declined in every earlier round, and the CV has always carried it). A14 used to
+  refuse *any* run of nine or more digits once spacing is removed, which is the wrong rule now that the
+  approved number is itself thirteen digits, so the row compares against the approved values instead of
+  against a length. Six controls attack it: a spaced number in the contact block, a `tel:` link, a LinkedIn
+  profile, an off-list WhatsApp number, a second WhatsApp link beside the approved one, and an unapproved
+  `mailto:`. The row still refuses a `tel:` link and any of `linkedin|facebook|instagram|twitter|tiktok`.
+- **No LinkedIn.** There is no LinkedIn profile for me to link, so a row asserting its absence would be
+  vacuous on its own; the refusal lives inside A14 and is armed by `c14c`, which adds one and turns the row
+  red.
 - **Private repositories are not linked.** Three cards say plainly that the source is private and
   available on request. A13 is an allow-list of the five public repositories, verified by fetching each
   one, rather than a deny-list — naming the private slugs in a public file would disclose that they
@@ -138,8 +153,10 @@ numbers.
   claim is about; a link to someone else's repository is not a disclosure of mine. That scope was
   found, not designed: the first version of the `c13` control pointed at a repository belonging to
   another owner and survived the run, which is what showed the row was never looking at that shape.
-- **No invented numbers.** The experience section is the one engagement I have actually had, and the
-  page says no metrics were fabricated rather than implying a track record.
+- **No invented numbers.** The experience section holds the one placement I have actually had, plus the
+  Excel training course where I learnt it (Ibida Global Tech — no dates, certificate, grade or project
+  count is claimed for it, because none were recorded). The page says no metrics were fabricated rather
+  than implying a track record.
 
 ## Files
 
@@ -155,9 +172,9 @@ numbers.
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
 | `tools/verify-evidence.sh` | re-derives every digest this page cites, from the bytes on disk |
 | `tools/mutation-matrix.py` | the control copies, the kill list, and the append-only log writer |
-| `evidence/verify.log` | three dated three-width harness runs, append-only |
-| `evidence/live.log` | three dated runs against the deployed URL, served digests included |
-| `evidence/mutation-matrix.txt` | three dated matrix runs: pins, both gating arms, the kill list |
+| `evidence/verify.log` | four dated three-width harness runs, append-only |
+| `evidence/live.log` | four dated runs against the deployed URL, served digests included |
+| `evidence/mutation-matrix.txt` | four dated matrix runs: pins, both gating arms, the kill list |
 
 ## Known limits
 
