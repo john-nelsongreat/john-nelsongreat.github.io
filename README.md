@@ -15,6 +15,7 @@ says so in each of those cards rather than leaving the reader to guess.
 bash tools/verify.sh 1440 900      # desktop
 bash tools/verify.sh 768 1024      # tablet
 bash tools/verify.sh 390 844       # phone
+bash tools/verify-live.sh 390 844  # the same assertions against the deployed URL
 python tools/mutation-matrix.py    # prove every assertion can actually fail
 ```
 
@@ -77,6 +78,15 @@ controls reddened more than their own row (the disconnected toggle also took A06
 skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
 three-width harness run that the matrix baseline was compared against.
 
+## The deployed page is the page that was graded
+
+`tools/verify-live.sh` points the same harness at `https://john-nelsongreat.github.io/` instead of the
+working tree, and prints the sha256 of each served file beside the local one before it scores anything.
+Last run (`evidence/live.log`): every served byte identical to the commit, all eight images and the icon
+returned at their committed sizes, and **20/20 at 1440×900 and at 390×844** in a real browser over the
+network. That is the difference between "the repository is correct" and "what a visitor receives is
+correct" — a redirect, an uncommitted edit or a missing asset would move one of those numbers.
+
 ## Deliberate omissions, guarded rather than remembered
 
 - **No phone number.** It is on the CV and it was declined for this page. A14 asserts the *shape* (no
@@ -105,8 +115,10 @@ three-width harness run that the matrix baseline was compared against.
 | `tests/check.html` | the 20 assertions |
 | `tests/_cNN/` | the control copies — build output, gitignored |
 | `tools/verify.sh` | one viewport per run, digest-pinned |
+| `tools/verify-live.sh` | the same assertions against the deployed URL |
 | `tools/mutation-matrix.py` | the control copies and the kill list |
 | `evidence/verify.log` | the three-width harness run |
+| `evidence/live.log` | the deployed-page run, served digests included |
 | `evidence/mutation-matrix.txt` | the matrix run: pins, both gating arms, the kill list |
 
 ## Known limits
