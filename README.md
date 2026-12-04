@@ -65,27 +65,36 @@ copies need: if it is not green, a red below it cannot be attributed to its defe
 Every needle must occur exactly once in its file: a patch that misses builds a "control" that is just
 the real page, and its green score reads as a broken assertion instead of an un-applied patch.
 
-The log lands in `evidence/mutation-matrix.txt`. Rows that go red beyond the one under test are printed
+The log is appended to `evidence/mutation-matrix.txt`. Rows that go red beyond the one under test are printed
 rather than hidden — a disconnected toggle takes the focus row down with it, which is two findings, not
 one. One arm is knowingly out of reach and is recorded as such: the reveal observer's callback runs
 after the dumped document is read, so an error thrown inside it would never reach A17, and no control
 was written that could not have reddened anything.
 
-The log is append-only: a published run is never rewritten, only followed by a dated one. Two runs are on
-file, and each section begins with the exact bytes it graded. The first (whole file `3565` bytes,
-sha256-16 `3d1b68432dfbde93`) graded `index.html a8b33c92faa2d6fa`; the second — after two content edits,
-a corrected CI sentence on the CleanSheet card and a live-demo link on the Cognitive Performance Score
-card — graded `index.html dc6a92b62a4d6868`. Both runs: baseline 20/20 at 1440×900 and 390×844, `_c0`
-20/20 at both, and **22/22 controls killed**, on an unchanged harness (`tests/check.html
-418265aa4a6a858b`, `tools/verify.sh f23fce592dc71cf1`). The joined file is 7,375 bytes, sha256-16
-`0d545bf0be30b380`, and the first 3,565 bytes still hash to `3d1b68432dfbde93`, so the earlier run is
-verifiable inside the newer one.
+The log is append-only, and since this round the *writer* enforces it: `tools/mutation-matrix.py` opens the
+file in append mode, prints the size and sha256-16 of the bytes it preserved in the header of its own new
+section, and re-reads the file afterwards to confirm nothing below the old end-of-file moved — a run that
+did reports `REFUSED` instead of a log path. The guard exists because the writer used to truncate, and the
+third run below destroyed the two published sections until they were restored from the commit and the new
+section re-joined by hand. The append fix is proven against a copy of the joined file (the preserved prefix
+hashes unchanged), not by spending a fourth graded run on it.
+
+Three runs are on file, and each section begins with the exact bytes it graded. The first (whole file `3565`
+bytes, sha256-16 `3d1b68432dfbde93`) graded `index.html a8b33c92faa2d6fa`; the second — after two content
+edits, a corrected CI sentence on the CleanSheet card and a live-demo link on the Cognitive Performance Score
+card — graded `index.html dc6a92b62a4d6868`; the third — after the retail card narrowed its live-formula
+claim to the money figures and dropped SQL from its stack — graded `index.html 827c18f2f550d6af`. All three:
+baseline 20/20 at 1440×900 and 390×844, `_c0` 20/20 at both with no other row red, and **22/22 controls
+killed**, on an unchanged harness (`tests/check.html 418265aa4a6a858b`, `tools/verify.sh
+f23fce592dc71cf1`). The joined file is 11,321 bytes, sha256-16 `38c19d4a8a2343ee`; its first 3,565 bytes
+still hash to `3d1b68432dfbde93` and its first 7,375 to `0d545bf0be30b380`, so each earlier run is verifiable
+inside the newer one.
 
 Two controls reddened more than their own row in both runs (the disconnected toggle also took A06 and A20;
 the renamed skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
-three-width harness run that the matrix baseline was compared against; it carries the same two dated runs
-(first section 8,443 bytes / `ce82986cab0e1e8a`, joined 17,016 bytes / `bc574b50a70fdcfa`, six `SCORE
-20/20` lines in all).
+three-width harness run that the matrix baseline was compared against; it carries the same three dated runs
+(first section 8,443 bytes / `ce82986cab0e1e8a`, joined through the second 17,016 bytes /
+`bc574b50a70fdcfa`, whole file 25,641 bytes / `a64662594bdb0138`, nine `SCORE 20/20` lines in all).
 
 ## The deployed page is the page that was graded
 
@@ -131,10 +140,10 @@ would move one of those numbers.
 | `tests/_cNN/` | the control copies — build output, gitignored |
 | `tools/verify.sh` | one viewport per run, digest-pinned |
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
-| `tools/mutation-matrix.py` | the control copies and the kill list |
-| `evidence/verify.log` | two dated three-width harness runs, append-only |
+| `tools/mutation-matrix.py` | the control copies, the kill list, and the append-only log writer |
+| `evidence/verify.log` | three dated three-width harness runs, append-only |
 | `evidence/live.log` | two dated runs against the deployed URL, served digests included |
-| `evidence/mutation-matrix.txt` | two dated matrix runs: pins, both gating arms, the kill list |
+| `evidence/mutation-matrix.txt` | three dated matrix runs: pins, both gating arms, the kill list |
 
 ## Known limits
 

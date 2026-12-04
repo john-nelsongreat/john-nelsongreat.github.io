@@ -26,8 +26,9 @@ A17 therefore covers only the interactions this harness drives synchronously - t
 toggle click, the Escape keydown and the focus call. The animation itself is
 graded by eye in the served page, not by this instrument.
 
-usage: python tools/mutation-matrix.py       (writes evidence/mutation-matrix.txt)
+usage: python tools/mutation-matrix.py       (appends to evidence/mutation-matrix.txt)
 """
+import datetime
 import hashlib
 import io
 import os
@@ -154,6 +155,41 @@ CONTROLS = [
 def sha16(path):
     with open(path, "rb") as fh:
         return hashlib.sha256(fh.read()).hexdigest()[:16]
+
+
+def append_log(lines):
+    """Append this run under a dated header; never rewrite bytes already published.
+
+    Earlier runs are cited by digest in README.md, and the writer that truncated
+    the file instead of appending to it destroyed two of them. So the append is
+    re-read and the preserved prefix is compared byte for byte before the run is
+    allowed to report a log path.
+    """
+    os.makedirs(os.path.dirname(LOG), exist_ok=True)
+    prior = b""
+    if os.path.exists(LOG):
+        with open(LOG, "rb") as fh:
+            prior = fh.read()
+    stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    head = [
+        "## Matrix run appended %s by tools/mutation-matrix.py" % stamp,
+        "## Prior file: %d bytes, sha256 %s. Those bytes are preserved unchanged below."
+        % (len(prior), hashlib.sha256(prior).hexdigest()[:16] if prior else "empty (first run)"),
+    ]
+    if not prior or prior.endswith(b"\n\n"):
+        sep = ""
+    elif prior.endswith(b"\n"):
+        sep = "\n"
+    else:
+        sep = "\n\n"
+    payload = sep + "\n".join(head) + "\n\n" + "\n".join(lines) + "\n"
+    with open(LOG, "ab") as fh:
+        fh.write(payload.encode("utf-8"))
+    with open(LOG, "rb") as fh:
+        now = fh.read()
+    if now[:len(prior)] != prior:
+        return False, len(now), hashlib.sha256(now).hexdigest()[:16]
+    return True, len(now), hashlib.sha256(now).hexdigest()[:16]
 
 
 def run_verify(w, h, target):
@@ -287,10 +323,11 @@ def main():
     emit("killed %d/%d controls" % (killed, len(CONTROLS)))
     emit("control copies are build output and are not committed (see .gitignore)")
 
-    os.makedirs(os.path.dirname(LOG), exist_ok=True)
-    with io.open(LOG, "w", encoding="utf-8", newline="\n") as fh:
-        fh.write("\n".join(lines) + "\n")
-    emit("log: %s (sha256 %s)" % (LOG, sha16(LOG)))
+    ok, size, digest = append_log(lines)
+    if not ok:
+        emit("REFUSED: the append changed bytes below the published prefix of %s." % LOG)
+        return 6
+    emit("log: %s appended (%d bytes, sha256 %s)" % (LOG, size, digest))
     return 0
 
 
