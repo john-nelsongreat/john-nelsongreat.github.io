@@ -256,23 +256,36 @@
       'repoLinks=' + repoLinks.length + ' unexpected=' + (unexpected.join(',') || 'none') +
       ' publicFound=' + publicFound.join(',') + ' privateLabels=' + privateLabelled);
 
-    // A14 - what was deliberately left out. A phone number and a LinkedIn profile
-    // were declined for this page, and the rule is shape rather than a stored copy
-    // of the number: putting the digits in a published file defeats the point.
-    // Nothing on the page needs more than eight consecutive digits (the longest is
-    // the 2023-2027 span, four), so nine is the line.
+    // A14 - the contact set is exactly the one the owner approved: the email and one
+    // WhatsApp number, published on purpose, and nothing else. This used to be a
+    // digit-length heuristic that refused any phone number at all, which is the wrong
+    // rule now that a number is deliberately here: the approved one is thirteen digits.
+    // So the row compares against the approved values instead of against a length, and
+    // still reddens on a second number, a tel: link, an unapproved mailto or a social
+    // profile.
     var text = doc.body.textContent || '';
     var html = de.outerHTML;
+    var APPROVED_PHONE = '2348078709380';
+    var APPROVED_EMAIL = 'greatnelsonjohn21@gmail.com';
+    var waNumbers = (html.match(/href=["']https:\/\/wa\.me\/\d+["']/gi) || [])
+      .map(function (h) { return h.replace(/\D+/g, ''); });
+    var offListWa = waNumbers.filter(function (n) { return n !== APPROVED_PHONE; });
     var squished = text.replace(/[-\s]/g, '');
-    var runs = (squished.match(/\d+/g) || []).map(function (d) { return d.length; });
-    var longest = runs.length ? Math.max.apply(null, runs) : 0;
+    var offListDigits = (squished.match(/\d{9,}/g) || [])
+      .filter(function (d) { return d !== APPROVED_PHONE; });
     var telLinks = (html.match(/href=["']tel:/gi) || []).length;
-    record('A14', 'no phone number and no social profile published',
-      runs.length > 0 && longest <= 8 && telLinks === 0 && !/linkedin\.com/i.test(html) &&
-      (html.match(/mailto:/g) || []).length >= 1,
-      'longestDigitRun=' + longest + ' telLinks=' + telLinks +
-      ' linkedin=' + (/linkedin\.com/i.test(html)) + ' mailtoCount=' +
-      (html.match(/mailto:/g) || []).length + ' bodyChars=' + text.trim().length);
+    var socialRe = /(linkedin|facebook|instagram|twitter|tiktok)\.com/i;
+    var mailtos = (html.match(/mailto:[^"'?#\s]+/gi) || []);
+    var offListMail = mailtos.filter(function (m) {
+      return m.toLowerCase().indexOf(APPROVED_EMAIL) === -1;
+    });
+    record('A14', 'the published contact set is the approved one',
+      waNumbers.length === 1 && offListWa.length === 0 && offListDigits.length === 0 &&
+      telLinks === 0 && !socialRe.test(html) && mailtos.length >= 1 && offListMail.length === 0,
+      'waLinks=' + waNumbers.length + ' waNumber=' + (waNumbers[0] || 'none') +
+      ' offListDigits=' + offListDigits.length + ' telLinks=' + telLinks +
+      ' social=' + socialRe.test(html) + ' mailtoCount=' + mailtos.length +
+      ' offListMailto=' + offListMail.length + ' bodyChars=' + text.trim().length);
 
     // A15 - the page loads nothing it did not ship. No CDN, no web font, no analytics.
     // The census is scoped to rel values the browser actually fetches. rel=canonical
