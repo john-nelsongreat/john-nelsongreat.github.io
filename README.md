@@ -91,10 +91,16 @@ three-width harness run that the matrix baseline was compared against; it carrie
 
 `tools/verify-live.sh` points the same harness at `https://john-nelsongreat.github.io/` instead of the
 working tree, and prints the sha256 of each served file beside the local one before it scores anything.
-Last run (`evidence/live.log`): every served byte identical to the commit, all eight images and the icon
-returned at their committed sizes, and **20/20 at 1440×900 and at 390×844** in a real browser over the
-network. That is the difference between "the repository is correct" and "what a visitor receives is
-correct" — a redirect, an uncommitted edit or a missing asset would move one of those numbers.
+Two runs are on `evidence/live.log`, append-only like the matrix log (first section 7,322 bytes /
+`2db02b372d98a005`, joined 15,075 bytes / `885a5149c53b08f2`, four `SCORE 20/20` lines in all). Both:
+every served byte identical to the file the working-tree harness graded, the seven project images and the
+icon returned at their committed sizes, and **20/20 at 1440×900 and at 390×844** in a real browser over
+the network. The second run graded commit `1533d5b` and records the share image on its own line, because
+`og:image` is a `<meta>` the asset loop does not read: `assets/og-cover.jpg` served 63,945 bytes at the
+committed digest. The commit that carries this evidence touches no file the browser loads, so the page
+bytes that run measured are still what the site serves. That is the difference between "the repository is
+correct" and "what a visitor receives is correct" — a redirect, an uncommitted edit or a missing asset
+would move one of those numbers.
 
 ## Deliberate omissions, guarded rather than remembered
 
@@ -126,9 +132,9 @@ correct" — a redirect, an uncommitted edit or a missing asset would move one o
 | `tools/verify.sh` | one viewport per run, digest-pinned |
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
 | `tools/mutation-matrix.py` | the control copies and the kill list |
-| `evidence/verify.log` | the three-width harness run |
-| `evidence/live.log` | the deployed-page run, served digests included |
-| `evidence/mutation-matrix.txt` | the matrix run: pins, both gating arms, the kill list |
+| `evidence/verify.log` | two dated three-width harness runs, append-only |
+| `evidence/live.log` | two dated runs against the deployed URL, served digests included |
+| `evidence/mutation-matrix.txt` | two dated matrix runs: pins, both gating arms, the kill list |
 
 ## Known limits
 
