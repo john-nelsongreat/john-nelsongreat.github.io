@@ -158,3 +158,85 @@ favicon.svg              http=200 served=392 local=392 IDENTICAL
 
 === the eighth image, referenced only from meta og:image, so the loop above cannot see it ===
 assets/og-cover.jpg      http=200 served=63945 local=63945 IDENTICAL
+
+## Third live run, 2026-12-04T09:47Z-09:53Z, commit 0ecf73d (page bytes 827c18f2f550d6af)
+## local file pins at run time:
+##   index.html 827c18f2f550d6af
+##   styles.css f5563ad0dc518ddf
+##   app.js 9dcf9635ebcb2017
+##   tests/check.html 418265aa4a6a858b
+##   tools/verify-live.sh 44261a6b7e33f9c6
+##   tools/verify.sh f23fce592dc71cf1
+## The two runs above are preserved byte-for-byte: first 7322 bytes hash to 2db02b372d98a005
+## and first 15075 to 885a5149c53b08f2, both re-verified below. Only index.html moved since the
+## section above; styles.css, app.js, the harness and both tools carry the same digests.
+
+=== live @ 1440x900 ===
+pin index.html   served=827c18f2f550d6af local=827c18f2f550d6af IDENTICAL
+pin styles.css   served=f5563ad0dc518ddf local=f5563ad0dc518ddf IDENTICAL
+pin app.js       served=9dcf9635ebcb2017 local=9dcf9635ebcb2017 IDENTICAL
+A01 PASS | viewport declared | width=device-width, initial-scale=1
+A02 PASS | no horizontal overflow | scrollWidth=1440 innerWidth=1440
+A03 PASS | every container inset from both edges | containers=8 worstLeft=150 (gutter clamp(1.15rem, 4.5vw, 3rem))
+A04 PASS | project census: 2 featured + 6 cards, all titled | features=2 cards=6 titles=Northgate Cycle Works | Ridgeway quote request form | Crestline Property Management | Retail Performance Analysis | BugPilot | CleanSheet | Cognitive Performance Score | Accelerate
+A05 PASS | navigation reachable at this width | wide: links visible 5/5 toggleDisplayed=false
+A06 PASS | focus indicator visible on a nav link | outline=solid 3px offset=2px matchesActive=true
+A07 PASS | visible interactive targets at least 44px tall | n=20 min=44 heights=50/50/44/44/44/44/44/46/46/46/51/51/51/51/51/51/51/55/55/55
+A08 PASS | text meets WCAG AA against its real background | lede=14.84/4.5@20.8px evidence=6.31/4.5@12.48px from=5.53/4.5@13.44px card-body p=10.12/4.5@17.28px label=4.74/3@11.2px | tightest=.from
+A09 PASS | images sized, described and actually painted | imgs=7 unsized=0 noAlt=0 notPainted= lazyBelowFold=5
+A10 PASS | heading scale is fluid, not fixed | h1=56.00px body=17.28px ratio=3.24 expectedBand=2.9-3.6
+A11 PASS | landmarks and skip link present | missing=none firstElement=a.skip
+A12 PASS | SEO metadata present and parseable | titleChars=66 descChars=219 canonical=https://john-nelsongreat.github.io/ ogImage=https://john-nelsongreat.github.io/assets/og-cover.jpg jsonld=parsed
+A13 PASS | only the five confirmed public repositories are linked | repoLinks=5 unexpected=none publicFound=northgate-cycle,ridgeway-quote-form,crestline-property-management,retail-performance-analysis,bugpilot privateLabels=3
+A14 PASS | no phone number and no social profile published | longestDigitRun=4 telLinks=0 linkedin=false mailtoCount=3 bodyChars=11945
+A15 PASS | no external resource, web font or tracker | fetched=icon:favicon.svg,stylesheet:styles.css remoteFetched=0 extScripts=0 remoteSrc=none metadataLinks=canonical
+A16 PASS | the synthetic dataset is labelled synthetic | retailCardMentionsSynthetic=true fictional=true
+A17 PASS | no uncaught errors during the driven interactions | drivers: toggle click, Escape keydown, focus
+A18 PASS | every in-page anchor resolves to an element | anchors=8 targets=work,top,work,about,skills,experience,contact,work dead=none
+A19 PASS | navigation readable with the enhancement script absent | linksVisible=5/5 buttonDisplayed=false
+A20 PASS | Escape closes the menu and reports it | openedByClick=true stillOpenAfterEscape=false ariaAfterEscape=false
+SCORE 20/20
+=== every asset the page references, as served ===
+assets/bugpilot.jpg      http=200 served=24916 local=24916 IDENTICAL
+assets/cleansheet.jpg    http=200 served=34619 local=34619 IDENTICAL
+assets/cps.jpg           http=200 served=18089 local=18089 IDENTICAL
+assets/crestline.jpg     http=200 served=30937 local=30937 IDENTICAL
+assets/northgate.jpg     http=200 served=29224 local=29224 IDENTICAL
+assets/retail.jpg        http=200 served=23839 local=23839 IDENTICAL
+assets/ridgeway.jpg      http=200 served=33128 local=33128 IDENTICAL
+favicon.svg              http=200 served=392 local=392 IDENTICAL
+
+=== live @ 390x844 ===
+pin index.html   served=827c18f2f550d6af local=827c18f2f550d6af IDENTICAL
+pin styles.css   served=f5563ad0dc518ddf local=f5563ad0dc518ddf IDENTICAL
+pin app.js       served=9dcf9635ebcb2017 local=9dcf9635ebcb2017 IDENTICAL
+A01 PASS | viewport declared | width=device-width, initial-scale=1
+A02 PASS | no horizontal overflow | scrollWidth=390 innerWidth=390
+A03 PASS | every container inset from both edges | containers=8 worstLeft=18 (gutter clamp(1.15rem, 4.5vw, 3rem))
+A04 PASS | project census: 2 featured + 6 cards, all titled | features=2 cards=6 titles=Northgate Cycle Works | Ridgeway quote request form | Crestline Property Management | Retail Performance Analysis | BugPilot | CleanSheet | Cognitive Performance Score | Accelerate
+A05 PASS | navigation reachable at this width | phone: links 0 -&gt; 5/5 aria=false-&gt;true data-open=true afterSecondClick=0
+A06 PASS | focus indicator visible on a nav link | outline=solid 3px offset=2px matchesActive=true
+A07 PASS | visible interactive targets at least 44px tall | n=21 min=44 heights=48/50/44/44/44/44/44/44/46/46/46/51/51/51/51/51/51/51/53/53/53
+A08 PASS | text meets WCAG AA against its real background | lede=14.84/4.5@17.95px evidence=6.31/4.5@12.48px from=5.53/4.5@13.44px card-body p=10.12/4.5@16.058px label=4.74/3@11.2px | tightest=.from
+A09 PASS | images sized, described and actually painted | imgs=7 unsized=0 noAlt=0 notPainted= lazyBelowFold=5
+A10 PASS | heading scale is fluid, not fixed | h1=34.84px body=16.06px ratio=2.17 expectedBand=1.9-2.9
+A11 PASS | landmarks and skip link present | missing=none firstElement=a.skip
+A12 PASS | SEO metadata present and parseable | titleChars=66 descChars=219 canonical=https://john-nelsongreat.github.io/ ogImage=https://john-nelsongreat.github.io/assets/og-cover.jpg jsonld=parsed
+A13 PASS | only the five confirmed public repositories are linked | repoLinks=5 unexpected=none publicFound=northgate-cycle,ridgeway-quote-form,crestline-property-management,retail-performance-analysis,bugpilot privateLabels=3
+A14 PASS | no phone number and no social profile published | longestDigitRun=4 telLinks=0 linkedin=false mailtoCount=3 bodyChars=11945
+A15 PASS | no external resource, web font or tracker | fetched=icon:favicon.svg,stylesheet:styles.css remoteFetched=0 extScripts=0 remoteSrc=none metadataLinks=canonical
+A16 PASS | the synthetic dataset is labelled synthetic | retailCardMentionsSynthetic=true fictional=true
+A17 PASS | no uncaught errors during the driven interactions | drivers: toggle click, Escape keydown, focus
+A18 PASS | every in-page anchor resolves to an element | anchors=8 targets=work,top,work,about,skills,experience,contact,work dead=none
+A19 PASS | navigation readable with the enhancement script absent | linksVisible=5/5 buttonDisplayed=false
+A20 PASS | Escape closes the menu and reports it | openedByClick=true stillOpenAfterEscape=false ariaAfterEscape=false
+SCORE 20/20
+=== every asset the page references, as served ===
+assets/bugpilot.jpg      http=200 served=24916 local=24916 IDENTICAL
+assets/cleansheet.jpg    http=200 served=34619 local=34619 IDENTICAL
+assets/cps.jpg           http=200 served=18089 local=18089 IDENTICAL
+assets/crestline.jpg     http=200 served=30937 local=30937 IDENTICAL
+assets/northgate.jpg     http=200 served=29224 local=29224 IDENTICAL
+assets/retail.jpg        http=200 served=23839 local=23839 IDENTICAL
+assets/ridgeway.jpg      http=200 served=33128 local=33128 IDENTICAL
+favicon.svg              http=200 served=392 local=392 IDENTICAL

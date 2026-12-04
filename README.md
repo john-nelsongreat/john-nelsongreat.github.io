@@ -17,6 +17,7 @@ bash tools/verify.sh 768 1024      # tablet
 bash tools/verify.sh 390 844       # phone
 bash tools/verify-live.sh 390 844  # the same assertions against the deployed URL
 python tools/mutation-matrix.py    # prove every assertion can actually fail
+bash tools/verify-evidence.sh      # re-derive every digest quoted below, no browser needed
 ```
 
 `tools/verify.sh <w> <h> [target]` opens `tests/check.html` in headless Chrome or Edge, prints the
@@ -52,6 +53,16 @@ Twenty rows, each printing what it measured.
 | A18 | an in-page anchor pointing at an element that does not exist |
 | A19 | the page needing JavaScript to be readable, which the colophon claims it does not |
 | A20 | Escape failing to close the menu |
+
+## Checking the published numbers without a browser
+
+Every digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes the five
+graded-source hashes, each evidence log's whole-file hash and the hash of every earlier section at the byte
+offset it was published at. It prints 18 rows and exits non-zero if any of them moves. The instrument was
+tested the same way as the others: an extra byte on the end of `evidence/live.log` reddens that file's
+whole-file row while its two section offsets stay green — which is exactly the distinction append-only is
+drawing, since a section that ends earlier is untouched by what follows it; one space added to `index.html`
+reddens the page row; and a deliberately wrong expected constant reddens its own row.
 
 ## Proving the assertions are not decoration
 
@@ -100,16 +111,18 @@ three-width harness run that the matrix baseline was compared against; it carrie
 
 `tools/verify-live.sh` points the same harness at `https://john-nelsongreat.github.io/` instead of the
 working tree, and prints the sha256 of each served file beside the local one before it scores anything.
-Two runs are on `evidence/live.log`, append-only like the matrix log (first section 7,322 bytes /
-`2db02b372d98a005`, joined 15,075 bytes / `885a5149c53b08f2`, four `SCORE 20/20` lines in all). Both:
-every served byte identical to the file the working-tree harness graded, the seven project images and the
-icon returned at their committed sizes, and **20/20 at 1440×900 and at 390×844** in a real browser over
-the network. The second run graded commit `1533d5b` and records the share image on its own line, because
-`og:image` is a `<meta>` the asset loop does not read: `assets/og-cover.jpg` served 63,945 bytes at the
-committed digest. The commit that carries this evidence touches no file the browser loads, so the page
-bytes that run measured are still what the site serves. That is the difference between "the repository is
-correct" and "what a visitor receives is correct" — a redirect, an uncommitted edit or a missing asset
-would move one of those numbers.
+Three runs are on `evidence/live.log`, append-only like the matrix log (first section 7,322 bytes /
+`2db02b372d98a005`, joined through the second 15,075 bytes / `885a5149c53b08f2`, whole file 22,737 bytes /
+`0a58db202ba38606`, six `SCORE 20/20` lines in all). All three: every served byte identical to the file the
+working-tree harness graded, the seven project images and the icon returned at their committed sizes, and
+**20/20 at 1440×900 and at 390×844** in a real browser over the network. The second run records the share
+image on its own line, because `og:image` is a `<meta>` the asset loop does not read: `assets/og-cover.jpg`
+served 63,945 bytes at the committed digest. The third run graded commit `0ecf73d`, whose page is the bytes
+every instrument in this repository cites (`index.html 827c18f2f550d6af`), and the evidence commit on top of
+it touches no file the browser loads — only the matrix writer, the logs and this page — so what that run
+measured is still what the site serves. That is the difference between "the repository is correct" and "what
+a visitor receives is correct" — a redirect, an uncommitted edit or a missing asset would move one of those
+numbers.
 
 ## Deliberate omissions, guarded rather than remembered
 
@@ -140,9 +153,10 @@ would move one of those numbers.
 | `tests/_cNN/` | the control copies — build output, gitignored |
 | `tools/verify.sh` | one viewport per run, digest-pinned |
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
+| `tools/verify-evidence.sh` | re-derives every digest this page cites, from the bytes on disk |
 | `tools/mutation-matrix.py` | the control copies, the kill list, and the append-only log writer |
 | `evidence/verify.log` | three dated three-width harness runs, append-only |
-| `evidence/live.log` | two dated runs against the deployed URL, served digests included |
+| `evidence/live.log` | three dated runs against the deployed URL, served digests included |
 | `evidence/mutation-matrix.txt` | three dated matrix runs: pins, both gating arms, the kill list |
 
 ## Known limits
