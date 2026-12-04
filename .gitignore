@@ -1,0 +1,8 @@
+# Control copies are build output: tools/mutation-matrix.py regenerates them, and a
+# committed copy of the page with a deliberate defect in it reads like the real thing.
+tests/_c*/
+.scratch/
+__pycache__/
+*.pyc
+*.log.orig
+.DS_Store

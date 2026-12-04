@@ -1,0 +1,60 @@
+mutation matrix for the portfolio assertion harness
+graded sources: index.html=a8b33c92faa2d6fa  styles.css=f5563ad0dc518ddf  app.js=9dcf9635ebcb2017
+harness: tests/check.html=418265aa4a6a858b  tools/verify.sh=f23fce592dc71cf1
+
+needle census: 22 controls, every needle present exactly once
+baseline: real page 1440x900 -> 20/20
+baseline: real page 390x844 -> 20/20
+
+built 22 control copies under tests/_cNN/ (path rewrite only, plus one patch each)
+
+identity arm c0 @ 1440x900 -> 20/20  red=none
+identity arm c0 @ 390x844 -> 20/20  red=none
+
+c01  KILLED   A01 @ 390x844 -> 19/20 expected A01 red, got A01
+      defect: the viewport declaration is dropped, so a phone emulates ~980px
+c02  KILLED   A02 @ 390x844 -> 19/20 expected A02 red, got A02
+      defect: a min-width on the header pushes the document past the window
+c03  KILLED   A03 @ 390x844 -> 19/20 expected A03 red, got A03
+      defect: the gutter collapses to zero, so text butts up to the glass
+c04  KILLED   A04 @ 1440x900 -> 19/20 expected A04 red, got A04
+      defect: a project card loses its class and silently leaves the census
+c05  KILLED   A05 @ 390x844 -> 17/20 expected A05 red, got A05,A06,A20   (also red: A06,A20)
+      defect: the menu button is wired to nothing, so a phone cannot reach the nav
+c06  KILLED   A06 @ 1440x900 -> 19/20 expected A06 red, got A06
+      defect: the focus ring is thinned to 1px dotted
+c07  KILLED   A07 @ 1440x900 -> 19/20 expected A07 red, got A07
+      defect: the metadata links lose their padding, back to a 23px tap target
+c08  KILLED   A08 @ 1440x900 -> 19/20 expected A08 red, got A08
+      defect: the muted colour is lightened until secondary text fails AA
+c09  KILLED   A09 @ 1440x900 -> 19/20 expected A09 red, got A09
+      defect: one image ships without width and height, so the layout jumps
+c10  KILLED   A10 @ 1440x900 -> 19/20 expected A10 red, got A10
+      defect: the h1 is pinned in pixels instead of scaled to the window
+c11  KILLED   A11 @ 1440x900 -> 18/20 expected A11 red, got A07,A11   (also red: A07)
+      defect: the skip link is renamed and stops being the first stop
+c12  KILLED   A12 @ 1440x900 -> 19/20 expected A12 red, got A12
+      defect: the title runs past the length a search result will display
+c13  KILLED   A13 @ 1440x900 -> 19/20 expected A13 red, got A13
+      defect: a private repository is linked as though it were public
+c14a  KILLED   A14 @ 1440x900 -> 19/20 expected A14 red, got A14
+      defect: a phone number written with spaces appears in the contact block
+c14b  KILLED   A14 @ 1440x900 -> 19/20 expected A14 red, got A14
+      defect: a tel: link is added, digits only inside the href
+c14c  KILLED   A14 @ 1440x900 -> 19/20 expected A14 red, got A14
+      defect: a LinkedIn profile is linked
+c15  KILLED   A15 @ 1440x900 -> 19/20 expected A15 red, got A15
+      defect: a web font is loaded from a CDN
+c16  KILLED   A16 @ 1440x900 -> 19/20 expected A16 red, got A16
+      defect: the synthetic dataset stops saying it is synthetic
+c17  KILLED   A17 @ 1440x900 -> 19/20 expected A17 red, got A17
+      defect: the keydown handler throws after doing its work
+c18  KILLED   A18 @ 1440x900 -> 19/20 expected A18 red, got A18
+      defect: a nav link points at an id that does not exist
+c19  KILLED   A19 @ 390x844 -> 19/20 expected A19 red, got A19
+      defect: the no-JavaScript fallback is deleted
+c20  KILLED   A20 @ 390x844 -> 19/20 expected A20 red, got A20
+      defect: Escape stops closing the menu
+
+killed 22/22 controls
+control copies are build output and are not committed (see .gitignore)

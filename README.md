@@ -1,0 +1,116 @@
+# john-nelsongreat.github.io — the portfolio page
+
+My own site: one HTML file, one stylesheet, one script. No framework, no build step, no web fonts, no
+analytics, no network request of any kind. It is the deployed source of
+<https://john-nelsongreat.github.io/>, so everything on it is a claim I have to be able to check.
+
+**What this is.** A personal portfolio. The projects listed are things I built. Two of them (Northgate
+Cycle Works, Ridgeway quote form) and two more (Crestline, Retail Performance Analysis) are
+demonstrations built around **fictional** businesses, and the retail dataset is **synthetic** — the page
+says so in each of those cards rather than leaving the reader to guess.
+
+## Run it
+
+```bash
+bash tools/verify.sh 1440 900      # desktop
+bash tools/verify.sh 768 1024      # tablet
+bash tools/verify.sh 390 844       # phone
+python tools/mutation-matrix.py    # prove every assertion can actually fail
+```
+
+`tools/verify.sh <w> <h> [target]` opens `tests/check.html` in headless Chrome or Edge, prints the
+sha256 of the three files it graded before any verdict, and prints one line per assertion with the
+number it used. The viewport is an iframe whose `width`/`height` attributes are honoured, so "390" is a
+390 px layout box and not a 1280 px window cropped to 390. `--hide-scrollbars` is load-bearing: a
+classic scrollbar takes 15 px out of the layout, so measuring with one and screenshotting without one
+describes two different viewports.
+
+## What is asserted
+
+Twenty rows, each printing what it measured.
+
+| row | what it refuses to let rot |
+| --- | --- |
+| A01 | a missing `width=device-width`, which hands a phone a ~980 px virtual window |
+| A02 | anything pushing the document wider than the window |
+| A03 | a container butting up against the glass: every inset container is censused |
+| A04 | a project silently disappearing from the census (2 featured + 6 cards + 8 titles) |
+| A05 | a phone user with no way to reach the nav, and a stale open state at desktop width |
+| A06 | a keyboard user with no visible position — and requires the focus to have actually landed |
+| A07 | any visible link or button under 44 px tall |
+| A08 | secondary text failing WCAG AA, measured against its real ancestor background |
+| A09 | an image without dimensions, without alt text, or that never painted |
+| A10 | a heading scale pinned in pixels instead of tracking the viewport |
+| A11 | landmarks going missing and the skip link ceasing to be the first stop |
+| A12 | the metadata a search engine and a link unfolder actually read |
+| A13 | linking a repository that is not one of the five confirmed public sources |
+| A14 | publishing a phone number or a social profile |
+| A15 | loading anything the repository did not ship |
+| A16 | presenting the synthetic dataset without labelling it synthetic |
+| A17 | an uncaught error during the driven interactions |
+| A18 | an in-page anchor pointing at an element that does not exist |
+| A19 | the page needing JavaScript to be readable, which the colophon claims it does not |
+| A20 | Escape failing to close the menu |
+
+## Proving the assertions are not decoration
+
+A green harness says nothing about the harness, so `tools/mutation-matrix.py` builds 22 control copies
+under `tests/`, each re-introducing one real defect — the viewport tag dropped, the gutter set to zero,
+the toggle wired to nothing, a private repository linked as though it were public, a web font added —
+and requires the row that should catch it to go red on that copy.
+
+Two arms gate the result. `_c0` is an **unmutated** copy carrying only the relative-path rewrite the
+copies need: if it is not green, a red below it cannot be attributed to its defect and the run refuses.
+Every needle must occur exactly once in its file: a patch that misses builds a "control" that is just
+the real page, and its green score reads as a broken assertion instead of an un-applied patch.
+
+The log lands in `evidence/mutation-matrix.txt`. Rows that go red beyond the one under test are printed
+rather than hidden — a disconnected toggle takes the focus row down with it, which is two findings, not
+one. One arm is knowingly out of reach and is recorded as such: the reveal observer's callback runs
+after the dumped document is read, so an error thrown inside it would never reach A17, and no control
+was written that could not have reddened anything.
+
+Latest run, whose header pins the exact bytes graded (`index.html a8b33c92faa2d6fa`,
+`styles.css f5563ad0dc518ddf`, `app.js 9dcf9635ebcb2017`, `tests/check.html 418265aa4a6a858b`):
+baseline 20/20 at 1440×900 and 390×844, `_c0` 20/20 at both, and **22/22 controls killed**. Two
+controls reddened more than their own row (the disconnected toggle also took A06 and A20; the renamed
+skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
+three-width harness run that the matrix baseline was compared against.
+
+## Deliberate omissions, guarded rather than remembered
+
+- **No phone number.** It is on the CV and it was declined for this page. A14 asserts the *shape* (no
+  `tel:` link, no digit run of nine or more once spacing is removed — the longest on the page is four)
+  because writing the number into a published test file would publish the thing the row protects.
+- **No LinkedIn.** There is no LinkedIn profile for me to link; a row would be vacuous, and A14 refuses
+  one if it is ever added.
+- **Private repositories are not linked.** Three cards say plainly that the source is private and
+  available on request. A13 is an allow-list of the five public repositories, verified by fetching each
+  one, rather than a deny-list — naming the private slugs in a public file would disclose that they
+  exist. The row collects links under `github.com/john-nelsongreat/` only, which is the population the
+  claim is about; a link to someone else's repository is not a disclosure of mine. That scope was
+  found, not designed: the first version of the `c13` control pointed at a repository belonging to
+  another owner and survived the run, which is what showed the row was never looking at that shape.
+- **No invented numbers.** The experience section is the one engagement I have actually had, and the
+  page says no metrics were fabricated rather than implying a track record.
+
+## Files
+
+| path | what it is |
+| --- | --- |
+| `index.html` | the page: hero, work, about, skills, experience, contact |
+| `styles.css` | tokens, fluid type, two breakpoints (720 px, 1040 px), reduced-motion and high-contrast blocks |
+| `app.js` | the menu, the reveal observer, the year — progressive enhancement only |
+| `assets/` | screenshots of the projects themselves, resized from the originals, plus the share image |
+| `tests/check.html` | the 20 assertions |
+| `tests/_cNN/` | the control copies — build output, gitignored |
+| `tools/verify.sh` | one viewport per run, digest-pinned |
+| `tools/mutation-matrix.py` | the control copies and the kill list |
+| `evidence/verify.log` | the three-width harness run |
+| `evidence/mutation-matrix.txt` | the matrix run: pins, both gating arms, the kill list |
+
+## Known limits
+
+The harness measures layout and behaviour at three widths in one browser engine. It does not check
+paint timing, it does not run on a real device, and the reveal animation is graded by eye, not by
+assertion. `prefers-contrast: more` has a CSS block but no assertion behind it.

@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>HARNESS loading</title>
+<style>
+  body { margin: 0; font: 13px/1.5 ui-monospace, Consolas, monospace; background: #10161f; color: #d8e2ee; }
+  #stage { padding: 8px; }
+  iframe { border: 0; background: #fff; display: block; }
+  #results { padding: 12px; margin: 0; white-space: pre-wrap; }
+</style>
+</head>
+<body>
+<div id="stage"></div>
+<pre id="results">running...</pre>
+<script>
+/* Assertion harness for the portfolio site.
+
+   The page under test is loaded in an iframe whose width/height attributes are
+   honoured as its viewport, so "390" means a 390px layout box rather than a
+   wider window cropped to 390. Every assertion prints the number it used.
+   Same shape as the harnesses in the Northgate and Ridgeway projects. */
+
+(function () {
+  var q = new URLSearchParams(location.search);
+  var target = q.get('target') || '../index.html';
+  var W = parseInt(q.get('w') || '1440', 10);
+  var H = parseInt(q.get('h') || '900', 10);
+
+  var out = [];
+  function record(id, name, pass, measured) {
+    out.push({ id: id, name: name, pass: !!pass, measured: measured });
+  }
+
+  function lum(rgb) {
+    var m = rgb.match(/(\d+)[,\s]+(\d+)[,\s]+(\d+)/);
+    if (!m) return null;
+    var c = [m[1], m[2], m[3]].map(function (v) {
+      v = parseInt(v, 10) / 255;
+      return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4);
+    });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  function bgOf(win, el) {
+    var node = el;
+    while (node && node.nodeType === 1) {
+      var c = win.getComputedStyle(node).backgroundColor;
+      if (c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent') return c;
+      node = node.parentElement;
+    }
+    return 'rgb(255,255,255)';
+  }
+  function ratio(fg, bgc) {
+    var a = lum(fg), b = lum(bgc);
+    if (a === null || b === null) return null;
+    var hi = Math.max(a, b), lo = Math.min(a, b);
+    return (hi + 0.05) / (lo + 0.05);
+  }
+  function vis(el) {
+    if (!el) return false;
+    var s = el.ownerDocument.defaultView.getComputedStyle(el);
+    if (s.display === 'none' || s.visibility === 'hidden') return false;
+    var r = el.getBoundingClientRect();
+    return r.width > 0 && r.height > 0;
+  }
+
+  /* The five repositories that are public on GitHub, verified by fetching each one.
+     A13 is an allow-list rather than a deny-list on purpose: writing the private
+     slugs into a published file would disclose that they exist, which is the thing
+     the row is meant to protect. */
+  var PUBLIC_REPOS = ['northgate-cycle', 'ridgeway-quote-form', 'crestline-property-management',
+                      'retail-performance-analysis', 'bugpilot'];
+
+  function run(win, doc) {
+    var de = doc.documentElement;
+    var narrow = W < 720;
+
+    var errors = [];
+    win.addEventListener('error', function (e) { errors.push(String(e.message || e)); });
+
+    // A01 - a phone needs a declared viewport or it gets a ~980px virtual window.
+    var vp = doc.querySelector('meta[name=viewport]');
+    record('A01', 'viewport declared', !!(vp && /width=device-width/.test(vp.content || '')),
+      vp ? vp.content : 'no meta[name=viewport]');
+
+    // A02 - nothing may push the document wider than the window.
+    var sw = Math.max(de.scrollWidth, doc.body.scrollWidth);
+    record('A02', 'no horizontal overflow', sw <= win.innerWidth,
+      'scrollWidth=' + sw + ' innerWidth=' + win.innerWidth);
+
+    // A03 - the container is inset by the gutter at every width.
+    var wraps = [].slice.call(doc.querySelectorAll('.wrap'));
+    var worstInset = Math.min.apply(null, wraps.map(function (n) { return n.getBoundingClientRect().left; }));
+    record('A03', 'every container inset from both edges',
+      wraps.length >= 6 && worstInset >= 15,
+      'containers=' + wraps.length + ' worstLeft=' + Math.round(worstInset) +
+      ' (gutter ' + win.getComputedStyle(de).getPropertyValue('--gutter').trim() + ')');
+
+    // A04 - the project census. Eight projects are claimed; a card that silently
+    // drops off the page is the failure this row exists to catch.
+    var features = [].slice.call(doc.querySelectorAll('.feature'));
+    var cards = [].slice.call(doc.querySelectorAll('.card'));
+    var titles = [].slice.call(doc.querySelectorAll('.feature h3, .card h3')).map(function (h) {
+      return h.textContent.trim();
+    });
+    record('A04', 'project census: 2 featured + 6 cards, all titled',
+      features.length === 2 && cards.length === 6 && titles.length === 8 &&
+      titles.every(function (t) { return t.length > 2; }),
+      'features=' + features.length + ' cards=' + cards.length + ' titles=' + titles.join(' | '));
+
+    // A05 - the menu: reachable at every width, collapsed only where the control exists.
+    var button = doc.querySelector('.menu-btn');
+    var nav = doc.getElementById('nav');
+    var links = [].slice.call(nav.querySelectorAll('a'));
+    var visibleBefore = links.filter(vis).length;
+    var ariaBefore = button.getAttribute('aria-expanded');
+    var after = null;
+    if (narrow) {
+      button.click();
+      after = { aria: button.getAttribute('aria-expanded'), visible: links.filter(vis).length,
+                open: nav.hasAttribute('data-open') };
+      button.click();
+      var closed = links.filter(vis).length;
+      record('A05', 'navigation reachable at this width',
+        visibleBefore === 0 && after.visible === links.length && after.aria === 'true' &&
+        after.open === true && ariaBefore === 'false' && closed === 0,
+        'phone: links ' + visibleBefore + ' -> ' + after.visible + '/' + links.length +
+        ' aria=' + ariaBefore + '->' + after.aria + ' data-open=' + after.open +
+        ' afterSecondClick=' + closed);
+    } else {
+      record('A05', 'navigation reachable at this width',
+        visibleBefore === links.length && button.offsetParent === null,
+        'wide: links visible ' + visibleBefore + '/' + links.length +
+        ' toggleDisplayed=' + (button.offsetParent !== null));
+    }
+
+    // A06 - a keyboard user must be able to see where they are. At a phone width
+    // A05 ends with the menu closed (that closing click is its own assertion), and
+    // a link inside a display:none nav cannot take focus, so the menu is opened
+    // again first. Requiring activeElement is not decoration: without it this row
+    // would grade a ring on an element that was never focused.
+    var probe = links[0];
+    if (narrow && !nav.hasAttribute('data-open')) button.click();
+    probe.focus();
+    var fcs = win.getComputedStyle(probe);
+    record('A06', 'focus indicator visible on a nav link',
+      doc.activeElement === probe && fcs.outlineStyle !== 'none' && parseFloat(fcs.outlineWidth) >= 2,
+      'outline=' + fcs.outlineStyle + ' ' + fcs.outlineWidth + ' offset=' + fcs.outlineOffset +
+      ' matchesActive=' + (doc.activeElement === probe));
+
+    // A07 - targets a thumb has to hit. The census is links AND buttons, because
+    // the menu control is a button and an anchors-only count would grade the
+    // wrong element. The length floor matters too: Math.min of an empty array is
+    // Infinity, which reads as a pass.
+    var targets = [].slice.call(doc.querySelectorAll('a[href], button')).filter(vis);
+    var hs = targets.map(function (a) { return Math.round(a.getBoundingClientRect().height); });
+    var minH = hs.length ? Math.min.apply(null, hs) : -1;
+    record('A07', 'visible interactive targets at least 44px tall',
+      targets.length >= 6 && minH >= 44,
+      'n=' + targets.length + ' min=' + minH + ' heights=' + hs.join('/'));
+
+    // A08 - contrast, computed against the real ancestor background rather than a
+    // hoped-for one. The mono evidence strips are the risky text on this page.
+    var samples = [
+      { sel: '.lede', min: 4.5 },
+      { sel: '.evidence', min: 4.5 },
+      { sel: '.from', min: 4.5 },
+      { sel: '.card-body p', min: 4.5 },
+      { sel: '.label', min: 3.0 }
+    ].map(function (s) {
+      var el = doc.querySelector(s.sel);
+      if (!el) return { sel: s.sel, r: null, min: s.min, fg: 'absent', bg: 'absent' };
+      var cs = win.getComputedStyle(el);
+      return { sel: s.sel, r: ratio(cs.color, bgOf(win, el)), min: s.min,
+               fg: cs.color, bg: bgOf(win, el), size: cs.fontSize };
+    });
+    var worstSample = samples.filter(function (s) { return s.r !== null; })
+      .sort(function (a, b) { return (a.r - a.min) - (b.r - b.min); })[0];
+    record('A08', 'text meets WCAG AA against its real background',
+      samples.every(function (s) { return s.r !== null && s.r >= s.min; }),
+      samples.map(function (s) {
+        return s.sel.replace(/[.#]/g, '') + '=' + (s.r ? s.r.toFixed(2) : 'none') +
+          '/' + s.min + (s.size ? '@' + s.size : '');
+      }).join(' ') + ' | tightest=' + worstSample.sel);
+
+    // A09 - every image declares its box AND actually loaded. naturalWidth is the
+    // difference between a path that exists and a path that renders.
+    var imgs = [].slice.call(doc.querySelectorAll('img'));
+    var unsized = imgs.filter(function (n) {
+      return !(n.hasAttribute('width') && n.hasAttribute('height'));
+    });
+    var noAlt = imgs.filter(function (n) { return !n.hasAttribute('alt') || !n.alt.trim(); });
+    var notLoaded = imgs.filter(function (n) { return !(n.complete && n.naturalWidth > 0); });
+    var lazyBelow = imgs.slice(2).filter(function (n) { return n.getAttribute('loading') === 'lazy'; }).length;
+    record('A09', 'images sized, described and actually painted',
+      imgs.length === 7 && unsized.length === 0 && noAlt.length === 0 && notLoaded.length === 0,
+      'imgs=' + imgs.length + ' unsized=' + unsized.length + ' noAlt=' + noAlt.length +
+      ' notPainted=' + notLoaded.map(function (n) { return n.getAttribute('src'); }).join(',') +
+      ' lazyBelowFold=' + lazyBelow);
+
+    // A10 - the type scale is fluid: h1 over body grows with the window.
+    var h1px = parseFloat(win.getComputedStyle(doc.querySelector('h1')).fontSize);
+    var bodypx = parseFloat(win.getComputedStyle(doc.body).fontSize);
+    var scale = h1px / bodypx;
+    var band = narrow ? (scale >= 1.9 && scale <= 2.9) : (W >= 1400 ? (scale >= 2.9 && scale <= 3.6) : (scale >= 2.4 && scale <= 3.3));
+    record('A10', 'heading scale is fluid, not fixed', band,
+      'h1=' + h1px.toFixed(2) + 'px body=' + bodypx.toFixed(2) + 'px ratio=' + scale.toFixed(2) +
+      ' expectedBand=' + (narrow ? '1.9-2.9' : (W >= 1400 ? '2.9-3.6' : '2.4-3.3')));
+
+    // A11 - landmarks, and a skip link that is genuinely the first stop.
+    var stops = ['header', 'main', 'footer', 'nav[aria-label]'];
+    var missing = stops.filter(function (s) { return !doc.querySelector(s); });
+    var first = doc.querySelector('body').firstElementChild;
+    record('A11', 'landmarks and skip link present',
+      missing.length === 0 && first && first.classList.contains('skip'),
+      'missing=' + (missing.join(',') || 'none') + ' firstElement=' +
+      (first ? first.tagName.toLowerCase() + '.' + first.className : 'none'));
+
+    // A12 - the metadata a search engine and a link unfolder actually read.
+    var title = doc.title || '';
+    var desc = doc.querySelector('meta[name=description]');
+    var canon = doc.querySelector('link[rel=canonical]');
+    var ogImg = doc.querySelector('meta[property="og:image"]');
+    var ld = doc.querySelector('script[type="application/ld+json"]');
+    var ldOk = false, ldErr = 'absent';
+    if (ld) {
+      try { var p = JSON.parse(ld.textContent); ldOk = p['@type'] === 'Person' && !!p.sameAs; ldErr = 'parsed'; }
+      catch (e) { ldErr = 'threw ' + e.message; }
+    }
+    record('A12', 'SEO metadata present and parseable',
+      title.length >= 20 && title.length <= 70 && !!(desc && desc.content.length >= 60) &&
+      !!(canon && /^https:/.test(canon.href)) && !!(ogImg && /og-cover\.jpg$/.test(ogImg.content)) && ldOk,
+      'titleChars=' + title.length + ' descChars=' + (desc ? desc.content.length : 0) +
+      ' canonical=' + (canon ? canon.href : 'none') + ' ogImage=' + (ogImg ? ogImg.content : 'none') +
+      ' jsonld=' + ldErr);
+
+    // A13 - every repository link on the page is one of the five that were fetched
+    // and confirmed public. A link to any other slug is a claim a reader cannot
+    // check, whether that repository is private, renamed or never existed.
+    var hrefs = [].slice.call(doc.querySelectorAll('a[href]')).map(function (a) { return a.getAttribute('href'); });
+    var repoLinks = hrefs.filter(function (h) {
+      return /github\.com\/john-nelsongreat\/[A-Za-z0-9._-]+/.test(h);
+    });
+    var unexpected = repoLinks.filter(function (h) {
+      return !PUBLIC_REPOS.some(function (r) {
+        return new RegExp('github\\.com/john-nelsongreat/' + r + '($|[#?/])', 'i').test(h);
+      });
+    });
+    var publicFound = PUBLIC_REPOS.filter(function (r) {
+      return hrefs.some(function (h) { return h.indexOf('/' + r) !== -1 || h.endsWith('/' + r); });
+    });
+    var privateLabelled = [].slice.call(doc.querySelectorAll('.private')).length;
+    record('A13', 'only the five confirmed public repositories are linked',
+      repoLinks.length === 5 && unexpected.length === 0 &&
+      publicFound.length === PUBLIC_REPOS.length && privateLabelled === 3,
+      'repoLinks=' + repoLinks.length + ' unexpected=' + (unexpected.join(',') || 'none') +
+      ' publicFound=' + publicFound.join(',') + ' privateLabels=' + privateLabelled);
+
+    // A14 - what was deliberately left out. A phone number and a LinkedIn profile
+    // were declined for this page, and the rule is shape rather than a stored copy
+    // of the number: putting the digits in a published file defeats the point.
+    // Nothing on the page needs more than eight consecutive digits (the longest is
+    // the 2023-2027 span, four), so nine is the line.
+    var text = doc.body.textContent || '';
+    var html = de.outerHTML;
+    var squished = text.replace(/[-\s]/g, '');
+    var runs = (squished.match(/\d+/g) || []).map(function (d) { return d.length; });
+    var longest = runs.length ? Math.max.apply(null, runs) : 0;
+    var telLinks = (html.match(/href=["']tel:/gi) || []).length;
+    record('A14', 'no phone number and no social profile published',
+      runs.length > 0 && longest <= 8 && telLinks === 0 && !/linkedin\.com/i.test(html) &&
+      (html.match(/mailto:/g) || []).length >= 1,
+      'longestDigitRun=' + longest + ' telLinks=' + telLinks +
+      ' linkedin=' + (/linkedin\.com/i.test(html)) + ' mailtoCount=' +
+      (html.match(/mailto:/g) || []).length + ' bodyChars=' + text.trim().length);
+
+    // A15 - the page loads nothing it did not ship. No CDN, no web font, no analytics.
+    // The census is scoped to rel values the browser actually fetches. rel=canonical
+    // and the og: metas are metadata: they name the page, they are not downloaded,
+    // so counting them as external resources would grade the wrong thing.
+    var FETCHED_RELS = ['stylesheet', 'preload', 'modulepreload', 'prefetch', 'icon', 'manifest', 'apple-touch-icon'];
+    var linkTags = [].slice.call(doc.querySelectorAll('link[href]'));
+    var fetched = linkTags.filter(function (l) {
+      return FETCHED_RELS.some(function (r) { return (l.getAttribute('rel') || '').toLowerCase() === r; });
+    });
+    var isRemote = function (href) { return /^(https?:)?\/\//.test(href || ''); };
+    var remoteLinks = fetched.filter(function (l) { return isRemote(l.getAttribute('href')); });
+    var extScripts = [].slice.call(doc.querySelectorAll('script[src]'))
+      .filter(function (s) { return isRemote(s.getAttribute('src')); });
+    var remote = [].slice.call(doc.querySelectorAll('[src]'))
+      .map(function (n) { return n.getAttribute('src'); })
+      .filter(isRemote);
+    record('A15', 'no external resource, web font or tracker',
+      fetched.length > 0 && remoteLinks.length === 0 && extScripts.length === 0 && remote.length === 0,
+      'fetched=' + fetched.map(function (l) {
+        return (l.getAttribute('rel') || '?') + ':' + l.getAttribute('href');
+      }).join(',') + ' remoteFetched=' + remoteLinks.length + ' extScripts=' + extScripts.length +
+      ' remoteSrc=' + (remote.join(',') || 'none') + ' metadataLinks=' +
+      linkTags.filter(function (l) { return fetched.indexOf(l) === -1; })
+        .map(function (l) { return l.getAttribute('rel'); }).join(','));
+
+    // A16 - synthetic data is labelled as synthetic where it appears.
+    var retail = titles.map(function (t, i) { return { t: t, el: doc.querySelectorAll('.feature h3, .card h3')[i] }; })
+      .filter(function (x) { return /Retail/i.test(x.t); })[0];
+    var retailText = retail ? retail.el.parentElement.textContent : '';
+    record('A16', 'the synthetic dataset is labelled synthetic',
+      /synthetic/i.test(retailText) && /fictional/i.test(retailText),
+      'retailCardMentionsSynthetic=' + /synthetic/i.test(retailText) +
+      ' fictional=' + /fictional/i.test(retailText));
+
+    // A18 - every in-page link lands on an element that exists. Navigation that
+    // scrolls to nothing is the failure this row is for.
+    var anchors = [].slice.call(doc.querySelectorAll('a[href^="#"]')).map(function (a) {
+      return a.getAttribute('href').slice(1);
+    });
+    var dead = anchors.filter(function (id) { return !id || !doc.getElementById(id); });
+    record('A18', 'every in-page anchor resolves to an element',
+      anchors.length >= 6 && dead.length === 0,
+      'anchors=' + anchors.length + ' targets=' + anchors.join(',') +
+      ' dead=' + (dead.join(',') || 'none'));
+
+    // A19 - the colophon claims the page works with JavaScript switched off. The
+    // head script adds html.js, so clearing that class reaches the same rendering
+    // state a script-disabled browser has: the links must be readable and the dead
+    // button must not be offered. The class is put back before anything else runs.
+    var klass = doc.documentElement.className;
+    doc.documentElement.className = '';
+    var noJsLinks = links.filter(vis).length;
+    var noJsButton = doc.querySelector('.menu-btn').offsetParent !== null;
+    doc.documentElement.className = klass;
+    record('A19', 'navigation readable with the enhancement script absent',
+      noJsLinks === links.length && noJsButton === false,
+      'linksVisible=' + noJsLinks + '/' + links.length + ' buttonDisplayed=' + noJsButton);
+
+    // A20 - Escape closes the menu and says so. The button is display:none above
+    // 720px but its handler still runs, so this is asserted at every width rather
+    // than only where the control is reachable by touch.
+    if (!nav.hasAttribute('data-open')) { button.click(); }
+    var opened = nav.hasAttribute('data-open') && button.getAttribute('aria-expanded') === 'true';
+    doc.dispatchEvent(new win.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+    record('A20', 'Escape closes the menu and reports it',
+      opened && !nav.hasAttribute('data-open') && button.getAttribute('aria-expanded') === 'false',
+      'openedByClick=' + opened + ' stillOpenAfterEscape=' + nav.hasAttribute('data-open') +
+      ' ariaAfterEscape=' + button.getAttribute('aria-expanded'));
+
+    // A17 - nothing threw while the harness drove the page. The drivers above are
+    // deliberately synchronous: the reveal observer's callback runs after this
+    // document is dumped, so an error thrown inside it could never be seen here. A
+    // row that cannot be made red is a caption, not a check.
+    record('A17', 'no uncaught errors during the driven interactions', errors.length === 0,
+      errors.length ? errors.slice(0, 2).join(' | ')
+        : 'drivers: toggle click, Escape keydown, focus');
+  }
+
+  function render() {
+    var lines = out.map(function (r) {
+      return r.id + ' ' + (r.pass ? 'PASS' : 'FAIL') + ' | ' + r.name + ' | ' + r.measured;
+    });
+    var passed = out.filter(function (r) { return r.pass; }).length;
+    document.getElementById('results').textContent =
+      'TARGET ' + target + ' @ ' + W + 'x' + H + '\n' +
+      'SCORE ' + passed + '/' + out.length + '\n' + lines.join('\n');
+    document.title = 'HARNESS ' + W + ' SCORE ' + passed + '/' + out.length;
+  }
+
+  var frame = document.createElement('iframe');
+  frame.setAttribute('width', W);
+  frame.setAttribute('height', H);
+  frame.style.width = W + 'px';
+  frame.style.height = H + 'px';
+  document.getElementById('stage').appendChild(frame);
+
+  frame.addEventListener('load', function () {
+    try {
+      run(frame.contentWindow, frame.contentDocument);
+    } catch (e) {
+      out.push({ id: 'A00', name: 'harness completed', pass: false, measured: 'threw ' + e.message });
+    }
+    render();
+  });
+  frame.src = target;
+})();
+</script>
+</body>
+</html>

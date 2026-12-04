@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>John-Nelson Great Chimkarilam — Software Developer &amp; Data Analysis</title>
+<meta name="description" content="Portfolio of John-Nelson Great Chimkarilam, a software developer and data analyst in Port Harcourt, Nigeria: web and mobile applications, data processing and automated testing, with the verification behind each project.">
+<meta name="author" content="John-Nelson Great Chimkarilam">
+<link rel="canonical" href="https://john-nelsongreat.github.io/">
+<meta name="theme-color" content="#14252e">
+<meta property="og:type" content="website">
+<meta property="og:title" content="John-Nelson Great Chimkarilam — Software Developer">
+<meta property="og:description" content="Web development, data analysis and software testing. Eight projects, each with the checks that graded it.">
+<meta property="og:url" content="https://john-nelsongreat.github.io/">
+<meta property="og:image" content="https://john-nelsongreat.github.io/assets/og-cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg">
+<script>document.documentElement.className = "js";</script>
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "John-Nelson Great Chimkarilam",
+  "jobTitle": "Software Developer",
+  "url": "https://john-nelsongreat.github.io/",
+  "sameAs": ["https://github.com/john-nelsongreat"],
+  "email": "mailto:greatnelsonjohn21@gmail.com",
+  "address": {"@type": "PostalAddress", "addressLocality": "Port Harcourt", "addressRegion": "Rivers State", "addressCountry": "NG"},
+  "alumniOf": {"@type": "CollegeOrUniversity", "name": "Rivers State University"},
+  "knowsAbout": ["Web development", "Data analysis", "Software testing", "TypeScript", "React", "SQL", "Python", "Accessibility"]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+
+<header class="bar">
+  <div class="wrap bar-in">
+    <a class="mark" href="#top"><span class="mark-init" aria-hidden="true">JG</span> <span class="mark-name">John-Nelson Great Chimkarilam</span></a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="nav">
+      <span class="menu-icon" aria-hidden="true"></span> Menu
+    </button>
+    <nav id="nav" aria-label="Sections">
+      <ul>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <p class="eyebrow">Software Developer · Web Development · Data Analysis</p>
+    <h1>I build applications, then I prove what they do.</h1>
+    <p class="lede">
+      I am a computer science student in Port Harcourt, Nigeria, working across web development, data
+      processing and software testing. Every project on this page carries the checks that graded it —
+      assertion counts, test scores and the deliberately-broken copies used to prove those checks can
+      actually fail. Where something is unverified, I say so instead of smoothing it over.
+    </p>
+    <p class="cta">
+      <a class="btn btn-primary" href="#work">See the work</a>
+      <a class="btn" href="mailto:greatnelsonjohn21@gmail.com">Email me</a>
+      <a class="btn" href="https://github.com/john-nelsongreat">GitHub</a>
+    </p>
+    <dl class="ledger">
+      <div><dt>Projects here</dt><dd>8</dd></div>
+      <div><dt>Public repositories</dt><dd>5</dd></div>
+      <div><dt>Live applications</dt><dd>1</dd></div>
+      <div><dt>This page</dt><dd>no framework, no build step, no analytics</dd></div>
+    </dl>
+  </section>
+
+  <section class="band" id="work">
+    <div class="wrap">
+      <h2>Featured work</h2>
+      <p class="section-lede">
+        Two demonstrations built to be inspected rather than admired. Both are fictional businesses
+        invented for the build — the engineering is the point, and it is labelled as such on the page.
+      </p>
+
+      <article class="feature">
+        <div class="feature-media">
+          <img src="assets/northgate.jpg" width="640" height="400" alt="The Northgate Cycle Works homepage at 1440 pixels wide: a two-column hero with a line-drawn bicycle, three service cards below it.">
+        </div>
+        <div class="feature-body">
+          <p class="kicker">Responsive layout · progressive enhancement</p>
+          <h3>Northgate Cycle Works</h3>
+          <p>
+            A small-business site written by hand — HTML, CSS and about fifty lines of JavaScript — to
+            demonstrate a layout that holds at desktop, tablet and phone widths and a phone menu that
+            works with a keyboard and a screen reader. No framework, no build step, no network requests.
+            It deliberately contains no form, because form behaviour is the other demonstration.
+          </p>
+          <p class="evidence">
+            14/14 browser assertions at 1440, 768 and 390 px · four deliberately-broken copies prove each
+            assertion can fail · the harness prints the digest of the file it graded before its verdicts
+          </p>
+          <p class="links">
+            <a href="https://github.com/john-nelsongreat/northgate-cycle">Repository</a>
+            <span aria-hidden="true">·</span> HTML · CSS · JavaScript
+          </p>
+        </div>
+      </article>
+
+      <article class="feature feature-flip">
+        <div class="feature-media">
+          <img src="assets/ridgeway.jpg" width="640" height="500" alt="The Ridgeway quote request form after a refused submission: a panel headed 6 things to fix listing six links, one per field that failed validation.">
+        </div>
+        <div class="feature-body">
+          <p class="kicker">Validation · accessible feedback</p>
+          <h3>Ridgeway quote request form</h3>
+          <p>
+            Fifteen controls and the parts of form work that usually get missed: which values are refused
+            and why, what the user is told between the click and the answer, what a keyboard and
+            screen-reader user actually receives, and how the page behaves when the send fails. The rules
+            live in one pure function with no DOM access, so they run under Node before a browser is
+            opened. Nothing is sent anywhere — the confirmation is produced in the page from what was
+            typed, and the page says so in four places.
+          </p>
+          <p class="evidence">
+            27 unit tests against an injected clock · 21/21 browser assertions on the real page · seven
+            broken control copies and a mutation matrix · every screenshot taken as two identical frames
+          </p>
+          <p class="links">
+            <a href="https://github.com/john-nelsongreat/ridgeway-quote-form">Repository</a>
+            <span aria-hidden="true">·</span> JavaScript · testing
+          </p>
+        </div>
+      </article>
+
+      <h2 class="h2-gap">More projects</h2>
+
+      <div class="grid">
+        <article class="card">
+          <img src="assets/crestline.jpg" width="640" height="444" loading="lazy" alt="The Crestline Properties homepage at 1440 pixels wide: a register summary, a featured listing row and a quick search control.">
+          <div class="card-body">
+            <h3>Crestline Property Management</h3>
+            <p>
+              Two applications for one fictional estate company: a six-page public site with search,
+              filtering and listing detail, and the operations desk where a consultant works the enquiries
+              that site produces. They share a brand layer, a property register and an enquiry store —
+              each enforced by a script that refuses when the bytes drift apart.
+            </p>
+            <p class="evidence">38 + 49 Node assertions · 85 browser rows across desktop, tablet and phone · 39 mutation arms · no build step</p>
+            <p class="links"><a href="https://github.com/john-nelsongreat/crestline-property-management">Repository</a> <span aria-hidden="true">·</span> HTML · CSS · JavaScript · SVG</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/retail.jpg" width="640" height="495" loading="lazy" alt="The Savannah Mart executive dashboard rendered in a spreadsheet application: revenue, gross profit, margin and basket value tiles above a monthly series and a category mix chart.">
+          <div class="card-body">
+            <h3>Retail Performance Analysis</h3>
+            <p>
+              Twelve months of trading for a fictional convenience-retail chain: 50,382 raw point-of-sale
+              rows cleaned against an independent ground truth, analysed in Python, and delivered as one
+              14-sheet workbook whose every figure is a live formula rather than a pasted number.
+              <strong>The data is synthetic</strong> and the workbook says so on its own <em>Read me</em> sheet —
+              the value here is the method and the audit trail.
+            </p>
+            <p class="evidence">50,382 rows · 14 sheets · 13 charts · reconciliation against a separate Python analysis</p>
+            <p class="links"><a href="https://github.com/john-nelsongreat/retail-performance-analysis">Repository</a> <span aria-hidden="true">·</span> Excel · Python · SQL</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/bugpilot.jpg" width="640" height="400" loading="lazy" alt="The BugPilot dashboard in its dark theme: counts of total, open, in-progress and resolved reports above a list of recent bug reports.">
+          <div class="card-body">
+            <h3>BugPilot</h3>
+            <p>
+              A local-first bug tracker and debugging assistant that runs entirely in the browser. No
+              account, no backend, no cloud database, no telemetry, no AI API — reports stay in the
+              browser's own storage and the assistant analyses pasted error text in the page. A read-only
+              audit of the deployed site found a horizontal-scroll defect and a route title that did not
+              update; both were fixed and re-audited.
+            </p>
+            <p class="evidence">CI gates lint, tests and the production build · a separate workflow checks the live site</p>
+            <p class="links"><a href="https://bugpilot-lac.vercel.app">Live demo</a> <span aria-hidden="true">·</span> <a href="https://github.com/john-nelsongreat/bugpilot">Repository</a> <span aria-hidden="true">·</span> React · TypeScript · Vite</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/cleansheet.jpg" width="640" height="400" loading="lazy" alt="The CleanSheet cleaning workspace in its dark theme: an ordered list of cleaning steps beside a paginated preview of the dataset.">
+          <div class="card-body">
+            <h3>CleanSheet</h3>
+            <p>
+              A browser-only CSV cleaning tool: import a file, trim cells, drop empty and duplicate rows,
+              handle missing values, save the ordered steps as a recipe and replay that recipe on another
+              file. The file never leaves the browser. Parsing, cleaning and previews run in a module Web
+              Worker with a main-thread fallback and a visible notice when it is used.
+            </p>
+            <p class="evidence">Vitest unit suite · Playwright end-to-end suite · CI on every push and pull request</p>
+            <p class="links">TypeScript · React · Vite <span aria-hidden="true">·</span> <span class="private">repository is private — source available on request</span></p>
+          </div>
+        </article>
+
+        <article class="card">
+          <img src="assets/cps.jpg" width="640" height="400" loading="lazy" alt="The Cognitive Performance Score landing page at desktop width: an age gate and an introduction to the assessment.">
+          <div class="card-body">
+            <h3>Cognitive Performance Score</h3>
+            <p>
+              A working MVP of a free, adults-only cognitive assessment. Questions are delivered per
+              session and scored on the server. Feedback and private admin triage are live — each message
+              gets a reference and moves through new, read, replied and archived. Payments are
+              <strong>not implemented</strong>: the tier-selection page is a disabled preview, not a checkout.
+            </p>
+            <p class="evidence">Server-side scoring · rate-limited public form · asset and security-header guards in CI</p>
+            <p class="links">TypeScript · SQL · PostgreSQL <span aria-hidden="true">·</span> <span class="private">repository is private — source available on request</span></p>
+          </div>
+        </article>
+
+        <article class="card card-text">
+          <div class="card-body">
+            <h3>Accelerate</h3>
+            <p>
+              A cross-platform activity and step tracker for Android, iOS and the web, built with Expo and
+              React Native. It records accelerometer data, classifies activity into sedentary, light,
+              moderate and vigorous bands, counts steps with calibration, keeps history and weekly
+              summaries, and exports sessions as CSV or TXT. A native Android foreground service keeps
+              sampling alive with the screen off, and crash recovery returns an interrupted recording to
+              a usable state.
+            </p>
+            <p class="evidence">Automated tests plus type-check and lint gates · a documented physical-device checklist</p>
+            <p class="links">Expo · React Native · TypeScript <span aria-hidden="true">·</span> <span class="private">repository is private — no public screenshot</span></p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="about">
+    <h2>About</h2>
+    <div class="two-col">
+      <div>
+        <p>
+          I read Computer Science at Rivers State University in Port Harcourt (B.Sc., expected 2027), and
+          I work verification-first. That is not a slogan — it describes the order I do things in. I
+          implement in small phases, then run the type-check, the linter, the test suite and a production
+          build, and then open the result in a browser at the widths I claim to support. Only after that
+          do I write down what works.
+        </p>
+        <p>
+          The habit changes what you find in these repositories. Each project keeps its own evidence: the
+          logs a harness printed, the control copies that were broken on purpose to prove an assertion is
+          not decorative, and the screenshots taken from the running page rather than designed to look
+          like it. Where a claim cannot be supported — a test that was not run, a number that was not
+          measured, a tool that was not used somewhere specific — it is left out or marked.
+        </p>
+        <p>
+          I am looking for software development, web development, data processing and testing work,
+          including freelance, contract and entry-level roles.
+        </p>
+      </div>
+      <dl class="facts">
+        <div><dt>Based in</dt><dd>Port Harcourt, Rivers State, Nigeria</dd></div>
+        <div><dt>Studying</dt><dd>B.Sc. Computer Science, Rivers State University, 2023–2027 (expected)</dd></div>
+        <div><dt>Work-ready</dt><dd>Remote; open to contract and entry-level roles</dd></div>
+        <div><dt>Code</dt><dd><a href="https://github.com/john-nelsongreat">github.com/john-nelsongreat</a></dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band" id="skills">
+    <div class="wrap">
+      <h2>Technical skills</h2>
+      <p class="section-lede">Each group names the projects it came from. Nothing here is listed because it once appeared on a syllabus.</p>
+      <div class="skills">
+        <section class="skill-group">
+          <h3>Web and frontend</h3>
+          <ul class="chips">
+            <li>HTML5</li><li>CSS3</li><li>JavaScript</li><li>TypeScript</li><li>React</li><li>Next.js</li><li>Vite</li><li>Responsive layout</li>
+          </ul>
+          <p class="from">From Northgate Cycle Works, Ridgeway, BugPilot, CleanSheet and Crestline.</p>
+        </section>
+        <section class="skill-group">
+          <h3>Data and backend</h3>
+          <ul class="chips">
+            <li>SQL</li><li>PostgreSQL</li><li>Prisma</li><li>Python</li><li>Microsoft Excel</li><li>CSV cleaning</li><li>Data validation</li><li>Reconciliation</li>
+          </ul>
+          <p class="from">From the Retail Performance Analysis workbook and dataset, the Cognitive Performance Score server, and the internship's reporting work.</p>
+        </section>
+        <section class="skill-group">
+          <h3>Testing and delivery</h3>
+          <ul class="chips">
+            <li>Vitest</li><li>Playwright</li><li>Node test runner</li><li>Headless-Chrome harnesses</li><li>Accessibility checks</li><li>GitHub Actions</li><li>Git</li><li>Mutation and control testing</li>
+          </ul>
+          <p class="from">Every project on this page is graded by at least one of these; the assertion counts above come from their output.</p>
+        </section>
+        <section class="skill-group">
+          <h3>Mobile</h3>
+          <ul class="chips">
+            <li>Expo</li><li>React Native</li><li>Sensor-data processing</li><li>Android foreground services</li>
+          </ul>
+          <p class="from">From Accelerate, built for Android, iOS and the web from one codebase.</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="wrap" id="experience">
+    <h2>Experience</h2>
+    <article class="job">
+      <header class="job-head">
+        <h3>Software Development &amp; Data Analysis Intern</h3>
+        <p class="job-org">Multilancer · Port Harcourt, Nigeria · on-site</p>
+        <p class="job-when"><time datetime="2026-08">August 2026</time> – <time datetime="2026-11">November 2026</time></p>
+      </header>
+      <ul>
+        <li>Built responsive pages and front-end components in HTML, CSS and JavaScript, working from supplied designs and correcting layout and styling defects across mobile and tablet widths.</li>
+        <li>Cleaned, structured and analysed operational datasets using Microsoft Excel and Python, so the figures reported were traceable back to the rows they came from.</li>
+        <li>Wrote SQL queries against that data for reporting.</li>
+      </ul>
+      <p class="note">
+        This is an industrial-training placement. I have kept the description to the work I actually did
+        and have not attached a page count, a defect count or a turnaround figure to it, because I have
+        not measured any of them.
+      </p>
+    </article>
+  </section>
+
+  <section class="band" id="contact">
+    <div class="wrap">
+      <h2>Contact</h2>
+      <div class="contact">
+        <p>
+          The fastest way to reach me is email — I answer within a day or two. The GitHub account holds
+          the public repositories linked above; the private ones I am glad to walk through in a call or
+          screen-share instead.
+        </p>
+        <ul class="contact-list">
+          <li><span class="label">Email</span> <a href="mailto:greatnelsonjohn21@gmail.com">greatnelsonjohn21@gmail.com</a></li>
+          <li><span class="label">GitHub</span> <a href="https://github.com/john-nelsongreat">github.com/john-nelsongreat</a></li>
+          <li><span class="label">Location</span> Port Harcourt, Rivers State, Nigeria</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p>© <span id="year">2026</span> John-Nelson Great Chimkarilam.</p>
+    <p class="colophon">
+      Written by hand in HTML, CSS and about forty lines of JavaScript: no framework, no web fonts, no
+      analytics, no network requests. The screenshots are of the projects themselves, resized from the
+      originals. It works with JavaScript switched off.
+    </p>
+  </div>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
