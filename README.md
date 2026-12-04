@@ -71,12 +71,21 @@ one. One arm is knowingly out of reach and is recorded as such: the reveal obser
 after the dumped document is read, so an error thrown inside it would never reach A17, and no control
 was written that could not have reddened anything.
 
-Latest run, whose header pins the exact bytes graded (`index.html a8b33c92faa2d6fa`,
-`styles.css f5563ad0dc518ddf`, `app.js 9dcf9635ebcb2017`, `tests/check.html 418265aa4a6a858b`):
-baseline 20/20 at 1440×900 and 390×844, `_c0` 20/20 at both, and **22/22 controls killed**. Two
-controls reddened more than their own row (the disconnected toggle also took A06 and A20; the renamed
-skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
-three-width harness run that the matrix baseline was compared against.
+The log is append-only: a published run is never rewritten, only followed by a dated one. Two runs are on
+file, and each section begins with the exact bytes it graded. The first (whole file `3565` bytes,
+sha256-16 `3d1b68432dfbde93`) graded `index.html a8b33c92faa2d6fa`; the second — after two content edits,
+a corrected CI sentence on the CleanSheet card and a live-demo link on the Cognitive Performance Score
+card — graded `index.html dc6a92b62a4d6868`. Both runs: baseline 20/20 at 1440×900 and 390×844, `_c0`
+20/20 at both, and **22/22 controls killed**, on an unchanged harness (`tests/check.html
+418265aa4a6a858b`, `tools/verify.sh f23fce592dc71cf1`). The joined file is 7,375 bytes, sha256-16
+`0d545bf0be30b380`, and the first 3,565 bytes still hash to `3d1b68432dfbde93`, so the earlier run is
+verifiable inside the newer one.
+
+Two controls reddened more than their own row in both runs (the disconnected toggle also took A06 and A20;
+the renamed skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
+three-width harness run that the matrix baseline was compared against; it carries the same two dated runs
+(first section 8,443 bytes / `ce82986cab0e1e8a`, joined 17,016 bytes / `bc574b50a70fdcfa`, six `SCORE
+20/20` lines in all).
 
 ## The deployed page is the page that was graded
 
