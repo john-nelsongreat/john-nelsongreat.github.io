@@ -61,13 +61,14 @@ chk 'through the sixth run (52152 B)'  bfdb951379e903e6 "$(win evidence/verify.l
 chk 'whole file (61032 B)'             0c4863ca44227265 "$(win evidence/verify.log 0)"
 chk 'SCORE 20/20 rows, 7 runs x 3 widths' 21 "$(count evidence/verify.log 'SCORE 20/20')"
 
-printf '\n== evidence/live.log: five dated runs against the deployed page ==\n'
+printf '\n== evidence/live.log: six dated runs against the deployed page ==\n'
 chk 'first run section (7322 B)'       2db02b372d98a005 "$(win evidence/live.log 7322)"
 chk 'through the second run (15075 B)' 885a5149c53b08f2 "$(win evidence/live.log 15075)"
 chk 'through the third run (22737 B)'  0a58db202ba38606 "$(win evidence/live.log 22737)"
 chk 'through the fourth run (30872 B)' d0701d608b38b952 "$(win evidence/live.log 30872)"
-chk 'whole file (39036 B)'             415c921355514905 "$(win evidence/live.log 0)"
-chk 'SCORE 20/20 rows, 5 runs x 2 widths' 10 "$(count evidence/live.log 'SCORE 20/20')"
+chk 'through the fifth run (39036 B)'    415c921355514905 "$(win evidence/live.log 39036)"
+chk 'whole file (47125 B)'               ec67343a3a4d1c32 "$(win evidence/live.log 0)"
+chk 'SCORE 20/20 rows, 6 runs x 2 widths' 12 "$(count evidence/live.log 'SCORE 20/20')"
 
 printf '\n== evidence/mutation-matrix.txt: seven dated runs ==\n'
 chk 'first run section (3565 B)'       3d1b68432dfbde93 "$(win evidence/mutation-matrix.txt 3565)"
