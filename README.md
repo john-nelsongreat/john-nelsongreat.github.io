@@ -45,7 +45,7 @@ Twenty rows, each printing what it measured.
 | A10 | a heading scale pinned in pixels instead of tracking the viewport |
 | A11 | landmarks going missing and the skip link ceasing to be the first stop |
 | A12 | the metadata a search engine and a link unfolder actually read |
-| A13 | linking a repository that is not one of the five confirmed public sources |
+| A13 | linking a repository that is not one of the six confirmed public sources |
 | A14 | a contact channel outside the approved set, which is one email and one WhatsApp number |
 | A15 | loading anything the repository did not ship |
 | A16 | presenting the synthetic dataset without labelling it synthetic |
@@ -58,12 +58,12 @@ Twenty rows, each printing what it measured.
 
 Every digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes the five
 graded-source hashes, each evidence log's whole-file hash and the hash of every earlier section at the byte
-offset it was published at. It prints 22 rows and exits non-zero if any of them moves. The instrument was
+offset it was published at. It prints 25 rows and exits non-zero if any of them moves. The instrument was
 tested the same way as the others, on a copy of the tree: an extra byte on the end of `evidence/live.log`
-reddens that file's whole-file row and nothing else, with all three earlier section offsets still green —
+reddens that file's whole-file row and nothing else, with all four earlier section offsets still green —
 which is exactly the distinction append-only is drawing, since a section that ends earlier is untouched by
 what follows it. One space added to `index.html` reddens the page row alone, and a deliberately wrong
-expected constant reddens its own row. Each arm exits 1 with 21 passes and 1 failure.
+expected constant reddens its own row. Each arm exits 1 with 24 passes and 1 failure.
 
 ## Proving the assertions are not decoration
 
@@ -93,42 +93,46 @@ copy: that run's own header records the preserved prefix as `11321 bytes, sha256
 earlier offsets still hash to their published values after it, and the run printed
 `log: evidence\mutation-matrix.txt appended` instead of a `REFUSED` line.
 
-Four runs are on file, and each section begins with the exact bytes it graded. The first (whole file `3565`
+Five runs are on file, and each section begins with the exact bytes it graded. The first (whole file `3565`
 bytes, sha256-16 `3d1b68432dfbde93`) graded `index.html a8b33c92faa2d6fa`; the second — after two content
 edits, a corrected CI sentence on the CleanSheet card and a live-demo link on the Cognitive Performance Score
 card — graded `index.html dc6a92b62a4d6868`; the third — after the retail card narrowed its live-formula
 claim to the money figures and dropped SQL from its stack — graded `index.html 827c18f2f550d6af`; the fourth —
 after the approved WhatsApp number and the Ibida training entry went in and A14 became an allow-list — graded
-`index.html 98bb6792c6bc98c1`. The first three ran 22 controls on an unchanged harness
-(`tests/check.html 418265aa4a6a858b`, `tools/verify.sh f23fce592dc71cf1`) and killed **22/22**; the fourth ran
-three more against the rewritten row on `tests/check.html e3744a91073e0e55` and killed **25/25**. In all four,
-baseline 20/20 at 1440×900 and 390×844 and `_c0` 20/20 at both with no other row red. The joined file is
-15,465 bytes, sha256-16 `e8afa2907dc68330`; its first 3,565 bytes still hash to `3d1b68432dfbde93`, its first
-7,375 to `0d545bf0be30b380` and its first 11,321 to `38c19d4a8a2343ee`, so each earlier run is verifiable
-inside the newer one.
+`index.html 98bb6792c6bc98c1`; the fifth — after that project was renamed to Tabelform, its repository became
+public and A13's allow-list grew to six slugs — graded `index.html c58c5d950ba4d48a`. The first three ran 22
+controls on an unchanged harness (`tests/check.html 418265aa4a6a858b`, `tools/verify.sh f23fce592dc71cf1`) and
+killed **22/22**; the fourth ran three more against the rewritten A14 on `tests/check.html e3744a91073e0e55`
+and killed **25/25**; the fifth re-ran all 25 against the rewritten A13 on `tests/check.html 2a2dda364f228129`
+and killed **25/25**. In all five, baseline 20/20 at 1440×900 and 390×844 and `_c0` 20/20 at both with no other
+row red. The joined file is 19,609 bytes, sha256-16 `c3e68d4a9f8cfb7e`; its first 3,565 bytes still hash to
+`3d1b68432dfbde93`, its first 7,375 to `0d545bf0be30b380`, its first 11,321 to `38c19d4a8a2343ee` and its first
+15,465 to `e8afa2907dc68330`, so each earlier run is verifiable inside the newer one.
 
-Two controls reddened more than their own row in all four runs (the disconnected toggle also took A06 and A20;
+Two controls reddened more than their own row in all five runs (the disconnected toggle also took A06 and A20;
 the renamed skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
-three-width harness run that the matrix baseline was compared against; it carries the same four dated runs
-(first section 8,443 bytes / `ce82986cab0e1e8a`, joined through the second 17,016 bytes /
-`bc574b50a70fdcfa`, through the third 25,641 bytes / `a64662594bdb0138`, whole file 34,503 bytes /
-`b6cc21496d6c7557`, twelve `SCORE 20/20` lines in all).
+three-width harness run that the matrix baseline was compared against; it carries the same five dated
+runs (first section 8,443 bytes / `ce82986cab0e1e8a`, joined through the second 17,016 bytes /
+`bc574b50a70fdcfa`, through the third 25,641 bytes / `a64662594bdb0138`, through the fourth 34,503 bytes
+/ `b6cc21496d6c7557`, whole file 43,334 bytes / `af21a639e2da005a`, fifteen `SCORE 20/20` lines in all).
 
 ## The deployed page is the page that was graded
 
 `tools/verify-live.sh` points the same harness at `https://john-nelsongreat.github.io/` instead of the
 working tree, and prints the sha256 of each served file beside the local one before it scores anything.
-Four runs are on `evidence/live.log`, append-only like the matrix log (first section 7,322 bytes /
+Five runs are on `evidence/live.log`, append-only like the matrix log (first section 7,322 bytes /
 `2db02b372d98a005`, joined through the second 15,075 bytes / `885a5149c53b08f2`, through the third 22,737
-bytes / `0a58db202ba38606`, whole file 30,872 bytes / `d0701d608b38b952`, eight `SCORE 20/20` lines in all).
-All four: every served byte identical to the file the working-tree harness graded, the seven project images
+bytes / `0a58db202ba38606`, through the fourth 30,872 bytes / `d0701d608b38b952`, whole file 39,036 bytes /
+`415c921355514905`, ten `SCORE 20/20` lines in all).
+All five: every served byte identical to the file the working-tree harness graded, the seven project images
 and the icon returned at their committed sizes, and **20/20 at 1440×900 and at 390×844** in a real browser
 over the network. The second run records the share image on its own line, because `og:image` is a `<meta>`
 the asset loop does not read: `assets/og-cover.jpg` served 63,945 bytes at the committed digest. The fourth
-records that line again with the hash on both sides — `a3ce8946eec298c7` served, `a3ce8946eec298c7` local.
-The third run graded commit `0ecf73d`, whose page was the bytes every instrument cited at the time
-(`index.html 827c18f2f550d6af`); the fourth graded commit `e065146`, whose page is what the site serves now
-(`index.html 98bb6792c6bc98c1`), and the evidence commit on top of it touches no file the browser loads —
+and fifth record that line again with the hash on both sides — `a3ce8946eec298c7` served, `a3ce8946eec298c7`
+local. The third run graded commit `0ecf73d`, whose page was the bytes every instrument cited at the time
+(`index.html 827c18f2f550d6af`); the fourth graded commit `e065146` (`index.html 98bb6792c6bc98c1`); the fifth
+graded commit `d9479e8`, whose page is what the site serves now (`index.html c58c5d950ba4d48a`), and the
+evidence commit on top of it touches no file the browser loads —
 only the digest instrument, the logs and this page — so what that run measured is still what the site
 serves. That is the difference between "the repository is correct" and "what a visitor receives is correct"
 — a redirect, an uncommitted edit or a missing asset would move one of those numbers.
@@ -146,8 +150,8 @@ serves. That is the difference between "the repository is correct" and "what a v
 - **No LinkedIn.** There is no LinkedIn profile for me to link, so a row asserting its absence would be
   vacuous on its own; the refusal lives inside A14 and is armed by `c14c`, which adds one and turns the row
   red.
-- **Private repositories are not linked.** Three cards say plainly that the source is private and
-  available on request. A13 is an allow-list of the five public repositories, verified by fetching each
+- **Private repositories are not linked.** Two cards say plainly that the source is private and
+  available on request. A13 is an allow-list of the six public repositories, verified by fetching each
   one, rather than a deny-list — naming the private slugs in a public file would disclose that they
   exist. The row collects links under `github.com/john-nelsongreat/` only, which is the population the
   claim is about; a link to someone else's repository is not a disclosure of mine. That scope was
@@ -172,9 +176,9 @@ serves. That is the difference between "the repository is correct" and "what a v
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
 | `tools/verify-evidence.sh` | re-derives every digest this page cites, from the bytes on disk |
 | `tools/mutation-matrix.py` | the control copies, the kill list, and the append-only log writer |
-| `evidence/verify.log` | four dated three-width harness runs, append-only |
-| `evidence/live.log` | four dated runs against the deployed URL, served digests included |
-| `evidence/mutation-matrix.txt` | four dated matrix runs: pins, both gating arms, the kill list |
+| `evidence/verify.log` | five dated three-width harness runs, append-only |
+| `evidence/live.log` | five dated runs against the deployed URL, served digests included |
+| `evidence/mutation-matrix.txt` | five dated matrix runs: pins, both gating arms, the kill list |
 
 ## Known limits
 

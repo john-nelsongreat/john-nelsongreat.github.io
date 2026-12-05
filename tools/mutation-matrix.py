@@ -10,7 +10,7 @@ copy and stay green on the real page.
 
 Two arms make the result mean something:
   * c0 is an *unmutated* copy, carrying only the path rewrite the copies need. If
-    c0 is not 17/17, the copy mechanism itself is broken and every red below is
+    c0 is not 20/20, the copy mechanism itself is broken and every red below is
     unattributable, so the run refuses.
   * every needle must occur exactly once in its file. A mutation whose needle is
     absent builds a "control" that is just the real page, and its green score
