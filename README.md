@@ -58,13 +58,13 @@ Twenty rows, each printing what it measured.
 
 Every digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes the five
 graded-source hashes, each evidence log's whole-file hash and the hash of every earlier section at the byte
-offset it was published at. It prints 27 rows and exits non-zero if any of them moves. The instrument was
+offset it was published at. It prints 29 rows and exits non-zero if any of them moves. The instrument was
 tested the same way as the others, on a copy of the tree: an extra byte on the end of `evidence/live.log`
 reddens that file's whole-file row and nothing else, with all four earlier section offsets still green —
 which is exactly the distinction append-only is drawing, since a section that ends earlier is untouched by
 what follows it. One space added to `index.html` reddens the page row alone, and a deliberately wrong
-expected constant reddens its own row. Each arm exits 1 with 26 passes and 1 failure. Those three arms were
-re-run on copies after the two sixth-run sections were pinned, so the arithmetic describes the 27-row
+expected constant reddens its own row. Each arm exits 1 with 28 passes and 1 failure. Those three arms were
+re-run on copies after both seventh-run sections were pinned, so the arithmetic describes the 29-row
 instrument rather than the 25-row one it was first written against.
 
 ## Proving the assertions are not decoration
@@ -93,9 +93,12 @@ third run below destroyed the two published sections until they were restored fr
 section re-joined by hand. The guard has since been exercised by a real fourth run rather than only against a
 copy: that run's own header records the preserved prefix as `11321 bytes, sha256 38c19d4a8a2343ee`, the three
 earlier offsets still hash to their published values after it, and the run printed
-`log: evidence\mutation-matrix.txt appended` instead of a `REFUSED` line.
+`log: evidence\mutation-matrix.txt appended` instead of a `REFUSED` line. The fifth, sixth and seventh carry
+the same header form in the log itself, each naming the prefix it preserved (`15465` / `e8afa2907dc68330`,
+`19609` / `c3e68d4a9f8cfb7e`, `23753` / `5cc746e0ef37ea25`), and `tools/verify-evidence.sh` re-derives all six
+of those offsets inside the file as it stands now.
 
-Six runs are on file, and each section begins with the exact bytes it graded. The first (whole file `3565`
+Seven runs are on file, and each section begins with the exact bytes it graded. The first (whole file `3565`
 bytes, sha256-16 `3d1b68432dfbde93`) graded `index.html a8b33c92faa2d6fa`; the second — after two content
 edits, a corrected CI sentence on the CleanSheet card and a live-demo link on the Cognitive Performance Score
 card — graded `index.html dc6a92b62a4d6868`; the third — after the retail card narrowed its live-formula
@@ -104,24 +107,25 @@ after the approved WhatsApp number and the Ibida training entry went in and A14 
 `index.html 98bb6792c6bc98c1`; the fifth — after that project was renamed to Tabelform, its repository became
 public and A13's allow-list grew to six slugs — graded `index.html c58c5d950ba4d48a`; the sixth — after the
 Tabelform card gained its `https://john-nelsongreat.github.io/tabelform/` live-demo link — graded
-`index.html c774aae243a89d63`. The first three ran 22
+`index.html c774aae243a89d63`; the seventh — after the Crestline, Northgate and Ridgeway cards each gained a
+live-demo link to their Pages deployments — graded `index.html 17952110ee0a20b6`. The first three ran 22
 controls on an unchanged harness (`tests/check.html 418265aa4a6a858b`, `tools/verify.sh f23fce592dc71cf1`) and
 killed **22/22**; the fourth ran three more against the rewritten A14 on `tests/check.html e3744a91073e0e55`
 and killed **25/25**; the fifth re-ran all 25 against the rewritten A13 on `tests/check.html 2a2dda364f228129`
-and killed **25/25**; the sixth re-ran the same 25 against the same harness on the new page and killed
-**25/25**. In all six, baseline 20/20 at 1440×900 and 390×844 and `_c0` 20/20 at both with no other
-row red. The joined file is 23,753 bytes, sha256-16 `5cc746e0ef37ea25`; its first 3,565 bytes still hash to
+and killed **25/25**; the sixth and seventh re-ran the same 25 against the same harness on the new pages and
+killed **25/25**. In all seven, baseline 20/20 at 1440×900 and 390×844 and `_c0` 20/20 at both with no other
+row red. The joined file is 27,897 bytes, sha256-16 `2b7bb8979e8af307`; its first 3,565 bytes still hash to
 `3d1b68432dfbde93`, its first 7,375 to `0d545bf0be30b380`, its first 11,321 to `38c19d4a8a2343ee`, its first
-15,465 to `e8afa2907dc68330` and its first 19,609 to `c3e68d4a9f8cfb7e`, so each earlier run is verifiable
-inside the newer one.
+15,465 to `e8afa2907dc68330`, its first 19,609 to `c3e68d4a9f8cfb7e` and its first 23,753 to `5cc746e0ef37ea25`,
+so each earlier run is verifiable inside the newer one.
 
-Two controls reddened more than their own row in all six runs (the disconnected toggle also took A06 and A20;
+Two controls reddened more than their own row in all seven runs (the disconnected toggle also took A06 and A20;
 the renamed skip-link also took A07), which the log lists instead of hiding. `evidence/verify.log` is the
-three-width harness run that the matrix baseline was compared against; it carries the same six dated
+three-width harness run that the matrix baseline was compared against; it carries the same seven dated
 runs (first section 8,443 bytes / `ce82986cab0e1e8a`, joined through the second 17,016 bytes /
 `bc574b50a70fdcfa`, through the third 25,641 bytes / `a64662594bdb0138`, through the fourth 34,503 bytes
-/ `b6cc21496d6c7557`, through the fifth 43,334 bytes / `af21a639e2da005a`, whole file 52,152 bytes /
-`bfdb951379e903e6`, eighteen `SCORE 20/20` lines in all).
+/ `b6cc21496d6c7557`, through the fifth 43,334 bytes / `af21a639e2da005a`, through the sixth 52,152 bytes /
+`bfdb951379e903e6`, whole file 61,032 bytes / `0c4863ca44227265`, twenty-one `SCORE 20/20` lines in all).
 
 ## The deployed page is the page that was graded
 
@@ -139,9 +143,25 @@ and fifth record that line again with the hash on both sides — `a3ce8946eec298
 local. The third run graded commit `0ecf73d` (`index.html 827c18f2f550d6af`); the fourth graded commit
 `e065146` (`index.html 98bb6792c6bc98c1`); the fifth graded commit `d9479e8` (`index.html c58c5d950ba4d48a`).
 
-Commit `1c485e3` then added the Tabelform live-demo link, so the page a visitor receives is now
-`index.html c774aae243a89d63` — the bytes the sixth harness run and the sixth matrix run graded, and the bytes
-the repository serves from its default branch (checked with `curl -s https://raw.githubusercontent.com/john-nelsongreat/john-nelsongreat.github.io/main/index.html`, which returns 21,489 bytes at that digest). **A sixth live run is not on file, and the served copy of that page has not been re-verified over the network from this machine.** On 2026-12-05 no TCP connection to GitHub Pages could be opened here — `john-nelsongreat.github.io:443`, `pages.github.com` and the Fastly addresses all failed with `curl` (7)/(28) while `github.com`, `api.github.com` and `raw.githubusercontent.com` connected normally — so the two failed attempts are kept in scratch as superseded rather than appended as a green section, because an empty harness log that exits zero proves nothing. For the newest page the network-side claims are therefore **NOT TESTED**; the fifth run's served-bytes result applies to `d9479e8`, not to `1c485e3`. Re-run `bash tools/verify-live.sh 1440 900` and `bash tools/verify-live.sh 390 844` from a machine that can reach the site, then append the section and re-pin the digest instrument. That is the difference between "the repository is correct" and "what a visitor receives is correct"
+Commit `1c485e3` added the Tabelform live-demo link and `bfd32db` pinned its evidence, so the page a visitor
+receives is `index.html c774aae243a89d63` — the bytes the sixth harness run and the sixth matrix run graded,
+and the bytes the repository serves: measured again 2026-12-05,
+`curl -s https://raw.githubusercontent.com/john-nelsongreat/john-nelsongreat.github.io/main/index.html`
+returned 21,489 bytes at that digest. The tree has since grown the Crestline, Northgate and Ridgeway live-demo
+links, which takes the page to `index.html 17952110ee0a20b6` (22,006 bytes, `styles.css` and `app.js`
+unchanged) — the bytes the seventh harness run scored **20/20 at 1440×900, 768×1024 and 390×844** and the
+seventh matrix run killed **25/25** against, on the same harness the sixth ran.
+
+**A sixth live run is not on file, and those newest bytes have not been re-verified over the network from this
+machine.** On 2026-12-05 no TCP connection to GitHub Pages could be opened here — `john-nelsongreat.github.io:443`,
+`pages.github.com` and the Fastly addresses all failed with `curl` (7)/(28) while `github.com`, `api.github.com`
+and `raw.githubusercontent.com` connected normally — so the two failed attempts are kept in scratch as
+superseded rather than appended as a green section, because an empty harness log that exits zero proves
+nothing. The five served-bytes results therefore describe `d9479e8` and older. Even the raw fetch above only
+checks the bytes GitHub serves for `main`, not the 20 assertions run over that origin as `verify-live.sh` does.
+Re-run `bash tools/verify-live.sh 1440 900` and `bash tools/verify-live.sh 390 844` from a machine that can
+reach the site, then append the section and re-pin the digest instrument. That is the difference between
+"the repository is correct" and "what a visitor receives is correct"
 — a redirect, an uncommitted edit or a missing asset would move one of those numbers.
 
 ## Deliberate omissions, guarded rather than remembered
@@ -183,9 +203,9 @@ the repository serves from its default branch (checked with `curl -s https://raw
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
 | `tools/verify-evidence.sh` | re-derives every digest this page cites, from the bytes on disk |
 | `tools/mutation-matrix.py` | the control copies, the kill list, and the append-only log writer |
-| `evidence/verify.log` | six dated three-width harness runs, append-only |
+| `evidence/verify.log` | seven dated three-width harness runs, append-only |
 | `evidence/live.log` | five dated runs against the deployed URL, served digests included; no sixth run yet, for the reason given above |
-| `evidence/mutation-matrix.txt` | six dated matrix runs: pins, both gating arms, the kill list |
+| `evidence/mutation-matrix.txt` | seven dated matrix runs: pins, both gating arms, the kill list |
 
 ## Known limits
 
