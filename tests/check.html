@@ -68,8 +68,10 @@
      A13 is an allow-list rather than a deny-list on purpose: writing the private
      slugs into a published file would disclose that they exist, which is the thing
      the row is meant to protect. */
-  var PUBLIC_REPOS = ['northgate-cycle', 'ridgeway-quote-form', 'crestline-property-management',
-                      'retail-performance-analysis', 'bugpilot', 'tabelform'];
+  var PUBLIC_REPOS = ['john-nelsongreat/northgate-cycle', 'john-nelsongreat/ridgeway-quote-form',
+                      'john-nelsongreat/crestline-property-management', 'john-nelsongreat/retail-performance-analysis',
+                      'greatnelsonjohn/bugpilot', 'john-nelsongreat/tabelform', 'john-nelsongreat/acme',
+                      'john-nelsongreat/SURVEY'];
 
   function run(win, doc) {
     var de = doc.documentElement;
@@ -104,7 +106,7 @@
       return h.textContent.trim();
     });
     record('A04', 'project census: 2 featured + 6 cards, all titled',
-      features.length === 2 && cards.length === 6 && titles.length === 8 &&
+      features.length === 2 && cards.length === 8 && titles.length === 10 &&
       titles.every(function (t) { return t.length > 2; }),
       'features=' + features.length + ' cards=' + cards.length + ' titles=' + titles.join(' | '));
 
@@ -234,24 +236,24 @@
       ' canonical=' + (canon ? canon.href : 'none') + ' ogImage=' + (ogImg ? ogImg.content : 'none') +
       ' jsonld=' + ldErr);
 
-    // A13 - every repository link on the page is one of the six that were fetched
-    // and confirmed public. A link to any other slug is a claim a reader cannot
-    // check, whether that repository is private, renamed or never existed.
+    // A13 - every project repository link belongs to the eight public repositories
+    // fetched and confirmed across the two GitHub accounts. Other links are not
+    // presented as source repositories.
     var hrefs = [].slice.call(doc.querySelectorAll('a[href]')).map(function (a) { return a.getAttribute('href'); });
     var repoLinks = hrefs.filter(function (h) {
-      return /github\.com\/john-nelsongreat\/[A-Za-z0-9._-]+/.test(h);
+      return /github\.com\/(?:john-nelsongreat|greatnelsonjohn)\/[A-Za-z0-9._-]+/i.test(h);
     });
     var unexpected = repoLinks.filter(function (h) {
       return !PUBLIC_REPOS.some(function (r) {
-        return new RegExp('github\\.com/john-nelsongreat/' + r + '($|[#?/])', 'i').test(h);
+        return new RegExp('github\\.com/' + r + '($|[#?/])', 'i').test(h);
       });
     });
     var publicFound = PUBLIC_REPOS.filter(function (r) {
-      return hrefs.some(function (h) { return h.indexOf('/' + r) !== -1 || h.endsWith('/' + r); });
+      return hrefs.some(function (h) { return new RegExp('github\\.com/' + r + '($|[#?/])', 'i').test(h); });
     });
     var privateLabelled = [].slice.call(doc.querySelectorAll('.private')).length;
-    record('A13', 'only the six confirmed public repositories are linked',
-      repoLinks.length === 6 && unexpected.length === 0 &&
+    record('A13', 'only the eight confirmed public project repositories are linked',
+      repoLinks.length === 8 && unexpected.length === 0 &&
       publicFound.length === PUBLIC_REPOS.length && privateLabelled === 2,
       'repoLinks=' + repoLinks.length + ' unexpected=' + (unexpected.join(',') || 'none') +
       ' publicFound=' + publicFound.join(',') + ' privateLabels=' + privateLabelled);
