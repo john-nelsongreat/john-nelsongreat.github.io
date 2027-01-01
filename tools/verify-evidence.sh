@@ -75,10 +75,10 @@ chk 'through the sixth run (23753 B)'  5cc746e0ef37ea25 "$(win evidence/mutation
 chk 'whole file (27897 B)'             2b7bb8979e8af307 "$(win evidence/mutation-matrix.txt 0)"
 chk 'killed-22-of-22 lines (runs 1-3)'  3 "$(count evidence/mutation-matrix.txt 'killed 22/22 controls')"
 chk 'killed-25-of-25 lines (runs 4-7)'  4 "$(count evidence/mutation-matrix.txt 'killed 25/25 controls')"
-chk 'runs that graded the current page' 1 "$(count evidence/mutation-matrix.txt 'graded sources: index.html=17952110ee0a20b6')"
+chk 'runs that graded the historical baseline page' 1 "$(count evidence/mutation-matrix.txt 'graded sources: index.html=17952110ee0a20b6')"
 
 if [ "$fail" -eq 0 ]; then
-  printf '\nRESULT: PASS (%d checks) — every digest README.md cites re-derives from these bytes.\n' "$rows"
+  printf '\nRESULT: PASS (%d checks) — every historical digest README.md cites re-derives from these bytes.\n' "$rows"
 else
   printf '\nRESULT: FAIL — a published number no longer matches the file on disk.\n'
 fi
