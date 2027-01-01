@@ -200,14 +200,15 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
   count is claimed for it, because none were recorded). The page says no metrics were fabricated rather
   than implying a track record.
 
-## Current portfolio catalogue
+## Portfolio catalogue on this branch
 
-The live portfolio now presents ten projects: Northgate Cycle Works, Ridgeway Quote Form, Crestline Property
+The proposed portfolio contains ten projects: Northgate Cycle Works, Ridgeway Quote Form, Crestline Property
 Management, Retail Performance Analysis, BugPilot 1.x, Tabelform, Cognitive Performance Score, Accelerate,
 ACME Workshop and Survey Platform Rebuild. Eight public project repositories are linked across
 `john-nelsongreat` and `greatnelsonjohn`; private source remains clearly labelled and is not linked as if it
 were public. BugPilot 2.0 is distinguished from the public V1 reference. The secondary GitHub profile is
-linked as the current development account. The confirmed LinkedIn profile is linked in the contact section.
+linked as the current development account. The owner-confirmed LinkedIn profile is included in the proposed
+contact section. These changes remain on the feature branch until the pull request is accepted and merged.
 
 ## Files
 
