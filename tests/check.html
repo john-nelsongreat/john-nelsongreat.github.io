@@ -272,7 +272,7 @@
     var waNumbers = (html.match(/href=["']https:\/\/wa\.me\/\d+["']/gi) || [])
       .map(function (h) { return h.replace(/\D+/g, ''); });
     var offListWa = waNumbers.filter(function (n) { return n !== APPROVED_PHONE; });
-    var squished = text.replace(/[-\s]/g, '');
+    // The approved LinkedIn profile slug ends in digits; remove that exact approved identifier before scanning visible text for phone numbers. Other long digit sequences remain subject to the allow-list check.\n    var contactText = text.replace(/john-nelson-great-chimkarilam-401956415/gi, '');\n    var squished = contactText.replace(/[-\s]/g, '');
     var offListDigits = (squished.match(/\d{9,}/g) || [])
       .filter(function (d) { return d !== APPROVED_PHONE; });
     var telLinks = (html.match(/href=["']tel:/gi) || []).length;
