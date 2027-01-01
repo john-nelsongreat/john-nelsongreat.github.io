@@ -117,10 +117,10 @@ CONTROLS = [
      '<li><span class="label">Phone</span> <a href="tel:07012345678">Call me</a></li>\n'
      '          <li><span class="label">Location</span> Port Harcourt, Rivers State, Nigeria</li>',
      "A14"),
-    ("c14c", "a LinkedIn profile is linked",
+    ("c14c", "an unapproved Instagram profile is linked",
      1440, 900, "index.html",
      '<li><span class="label">Location</span> Port Harcourt, Rivers State, Nigeria</li>',
-     '<li><span class="label">LinkedIn</span> <a href="https://linkedin.com/in/someone">profile</a></li>\n'
+     '<li><span class="label">Instagram</span> <a href="https://www.instagram.com/someone/">profile</a></li>\n'
      '          <li><span class="label">Location</span> Port Harcourt, Rivers State, Nigeria</li>',
      "A14"),
     ("c14d", "the WhatsApp link carries a number other than the approved one",
