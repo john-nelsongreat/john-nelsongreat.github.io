@@ -31,7 +31,12 @@
   }
 
   var revealables = document.querySelectorAll('.feature, .card, .skill-group, .job, .ledger');
-  if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  // Full-page CI captures do not scroll through the page, so reveal every section
+  // immediately in capture mode. Normal visitor behaviour keeps the scroll observer.
+  var captureMode = /(?:^|[?&])capture=1(?:&|$)/.test(window.location.search);
+  if (captureMode) {
+    revealables.forEach(function (el) { el.classList.add('in'); el.classList.remove('reveal'); });
+  } else if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     revealables.forEach(function (el) { el.classList.add('in'); });
   } else {
     var seen = new IntersectionObserver(function (entries) {
