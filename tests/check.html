@@ -64,12 +64,14 @@
     return r.width > 0 && r.height > 0;
   }
 
-  /* The six repositories that are public on GitHub, verified by fetching each one.
+  /* The eight public project repositories across the two owner accounts, verified by fetching each one.
      A13 is an allow-list rather than a deny-list on purpose: writing the private
      slugs into a published file would disclose that they exist, which is the thing
      the row is meant to protect. */
-  var PUBLIC_REPOS = ['northgate-cycle', 'ridgeway-quote-form', 'crestline-property-management',
-                      'retail-performance-analysis', 'bugpilot', 'tabelform'];
+  var PUBLIC_REPOS = ['john-nelsongreat/northgate-cycle', 'john-nelsongreat/ridgeway-quote-form',
+                      'john-nelsongreat/crestline-property-management', 'john-nelsongreat/retail-performance-analysis',
+                      'greatnelsonjohn/bugpilot', 'john-nelsongreat/tabelform', 'john-nelsongreat/acme',
+                      'john-nelsongreat/SURVEY'];
 
   function run(win, doc) {
     var de = doc.documentElement;
@@ -96,15 +98,15 @@
       'containers=' + wraps.length + ' worstLeft=' + Math.round(worstInset) +
       ' (gutter ' + win.getComputedStyle(de).getPropertyValue('--gutter').trim() + ')');
 
-    // A04 - the project census. Eight projects are claimed; a card that silently
+    // A04 - the project census. Ten projects are claimed; a card that silently
     // drops off the page is the failure this row exists to catch.
     var features = [].slice.call(doc.querySelectorAll('.feature'));
     var cards = [].slice.call(doc.querySelectorAll('.card'));
     var titles = [].slice.call(doc.querySelectorAll('.feature h3, .card h3')).map(function (h) {
       return h.textContent.trim();
     });
-    record('A04', 'project census: 2 featured + 6 cards, all titled',
-      features.length === 2 && cards.length === 6 && titles.length === 8 &&
+    record('A04', 'project census: 2 featured + 8 cards, all titled',
+      features.length === 2 && cards.length === 8 && titles.length === 10 &&
       titles.every(function (t) { return t.length > 2; }),
       'features=' + features.length + ' cards=' + cards.length + ' titles=' + titles.join(' | '));
 
@@ -234,24 +236,24 @@
       ' canonical=' + (canon ? canon.href : 'none') + ' ogImage=' + (ogImg ? ogImg.content : 'none') +
       ' jsonld=' + ldErr);
 
-    // A13 - every repository link on the page is one of the six that were fetched
-    // and confirmed public. A link to any other slug is a claim a reader cannot
-    // check, whether that repository is private, renamed or never existed.
+    // A13 - every project repository link belongs to the eight public repositories
+    // fetched and confirmed across the two GitHub accounts. Other links are not
+    // presented as source repositories.
     var hrefs = [].slice.call(doc.querySelectorAll('a[href]')).map(function (a) { return a.getAttribute('href'); });
     var repoLinks = hrefs.filter(function (h) {
-      return /github\.com\/john-nelsongreat\/[A-Za-z0-9._-]+/.test(h);
+      return /github\.com\/(?:john-nelsongreat|greatnelsonjohn)\/[A-Za-z0-9._-]+/i.test(h);
     });
     var unexpected = repoLinks.filter(function (h) {
       return !PUBLIC_REPOS.some(function (r) {
-        return new RegExp('github\\.com/john-nelsongreat/' + r + '($|[#?/])', 'i').test(h);
+        return new RegExp('github\\.com/' + r + '($|[#?/])', 'i').test(h);
       });
     });
     var publicFound = PUBLIC_REPOS.filter(function (r) {
-      return hrefs.some(function (h) { return h.indexOf('/' + r) !== -1 || h.endsWith('/' + r); });
+      return hrefs.some(function (h) { return new RegExp('github\\.com/' + r + '($|[#?/])', 'i').test(h); });
     });
     var privateLabelled = [].slice.call(doc.querySelectorAll('.private')).length;
-    record('A13', 'only the six confirmed public repositories are linked',
-      repoLinks.length === 6 && unexpected.length === 0 &&
+    record('A13', 'only the eight confirmed public project repositories are linked',
+      repoLinks.length === 8 && unexpected.length === 0 &&
       publicFound.length === PUBLIC_REPOS.length && privateLabelled === 2,
       'repoLinks=' + repoLinks.length + ' unexpected=' + (unexpected.join(',') || 'none') +
       ' publicFound=' + publicFound.join(',') + ' privateLabels=' + privateLabelled);
@@ -270,21 +272,28 @@
     var waNumbers = (html.match(/href=["']https:\/\/wa\.me\/\d+["']/gi) || [])
       .map(function (h) { return h.replace(/\D+/g, ''); });
     var offListWa = waNumbers.filter(function (n) { return n !== APPROVED_PHONE; });
-    var squished = text.replace(/[-\s]/g, '');
+    // The approved LinkedIn profile slug ends in digits; remove that exact identifier
+    // before scanning visible text for phone numbers. Other long digit sequences remain
+    // subject to the allow-list check.
+    var contactText = text.replace(/john-nelson-great-chimkarilam-401956415/gi, '');
+    var squished = contactText.replace(/[-\s]/g, '');
     var offListDigits = (squished.match(/\d{9,}/g) || [])
       .filter(function (d) { return d !== APPROVED_PHONE; });
     var telLinks = (html.match(/href=["']tel:/gi) || []).length;
-    var socialRe = /(linkedin|facebook|instagram|twitter|tiktok)\.com/i;
+    var socialLinks = [].slice.call(doc.querySelectorAll('a[href]')).map(function (a) { return a.getAttribute('href'); })
+      .filter(function (h) { return /(linkedin|facebook|instagram|twitter|tiktok)\.com/i.test(h); });
+    var APPROVED_LINKEDIN = 'https://www.linkedin.com/in/john-nelson-great-chimkarilam-401956415';
+    var offListSocial = socialLinks.filter(function (h) { return h !== APPROVED_LINKEDIN; });
     var mailtos = (html.match(/mailto:[^"'?#\s]+/gi) || []);
     var offListMail = mailtos.filter(function (m) {
       return m.toLowerCase().indexOf(APPROVED_EMAIL) === -1;
     });
     record('A14', 'the published contact set is the approved one',
       waNumbers.length === 1 && offListWa.length === 0 && offListDigits.length === 0 &&
-      telLinks === 0 && !socialRe.test(html) && mailtos.length >= 1 && offListMail.length === 0,
+      telLinks === 0 && socialLinks.length === 1 && offListSocial.length === 0 && mailtos.length >= 1 && offListMail.length === 0,
       'waLinks=' + waNumbers.length + ' waNumber=' + (waNumbers[0] || 'none') +
       ' offListDigits=' + offListDigits.length + ' telLinks=' + telLinks +
-      ' social=' + socialRe.test(html) + ' mailtoCount=' + mailtos.length +
+      ' socialLinks=' + socialLinks.length + ' offListSocial=' + offListSocial.length + ' mailtoCount=' + mailtos.length +
       ' offListMailto=' + offListMail.length + ' bodyChars=' + text.trim().length);
 
     // A15 - the page loads nothing it did not ship. No CDN, no web font, no analytics.

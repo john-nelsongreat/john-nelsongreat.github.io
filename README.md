@@ -4,10 +4,11 @@ My own site: one HTML file, one stylesheet, one script. No framework, no build s
 analytics, no network request of any kind. It is the deployed source of
 <https://john-nelsongreat.github.io/>, so everything on it is a claim I have to be able to check.
 
-**What this is.** A personal portfolio. The projects listed are things I built. Two of them (Northgate
-Cycle Works, Ridgeway quote form) and two more (Crestline, Retail Performance Analysis) are
-demonstrations built around **fictional** businesses, and the retail dataset is **synthetic** — the page
-says so in each of those cards rather than leaving the reader to guess.
+**What this is.** A recruiter-facing portfolio of ten projects: eight project cards plus two featured
+projects. It covers frontend engineering, data analysis, software testing and an in-progress Flask
+platform rebuild. Demonstration businesses are labelled fictional, and the retail dataset is labelled
+synthetic. BugPilot 1.x is linked as a public reference; BugPilot 2.0 is developed separately on the
+owner's newer GitHub account.
 
 ## Run it
 
@@ -29,14 +30,14 @@ describes two different viewports.
 
 ## What is asserted
 
-Twenty rows, each printing what it measured.
+Twenty rows, each printing what it measured. The current project census is two featured projects plus eight cards (ten titled projects total).
 
 | row | what it refuses to let rot |
 | --- | --- |
 | A01 | a missing `width=device-width`, which hands a phone a ~980 px virtual window |
 | A02 | anything pushing the document wider than the window |
 | A03 | a container butting up against the glass: every inset container is censused |
-| A04 | a project silently disappearing from the census (2 featured + 6 cards + 8 titles) |
+| A04 | a project silently disappearing from the census (2 featured + 8 cards + 10 titles) |
 | A05 | a phone user with no way to reach the nav, and a stale open state at desktop width |
 | A06 | a keyboard user with no visible position — and requires the focus to have actually landed |
 | A07 | any visible link or button under 44 px tall |
@@ -45,8 +46,8 @@ Twenty rows, each printing what it measured.
 | A10 | a heading scale pinned in pixels instead of tracking the viewport |
 | A11 | landmarks going missing and the skip link ceasing to be the first stop |
 | A12 | the metadata a search engine and a link unfolder actually read |
-| A13 | linking a repository that is not one of the six confirmed public sources |
-| A14 | a contact channel outside the approved set, which is one email and one WhatsApp number |
+| A13 | linking a repository that is not one of the eight confirmed public project repositories |
+| A14 | a contact channel outside the approved set: one email, one WhatsApp number and the confirmed LinkedIn profile |
 | A15 | loading anything the repository did not ship |
 | A16 | presenting the synthetic dataset without labelling it synthetic |
 | A17 | an uncaught error during the driven interactions |
@@ -54,11 +55,17 @@ Twenty rows, each printing what it measured.
 | A19 | the page needing JavaScript to be readable, which the colophon claims it does not |
 | A20 | Escape failing to close the menu |
 
-## Checking the published numbers without a browser
+## Historical verification record
 
-Every digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes the five
-graded-source hashes, each evidence log's whole-file hash and the hash of every earlier section at the byte
-offset it was published at. It prints 30 rows and exits non-zero if any of them moves. The instrument was
+The detailed digests and browser runs below are the preserved December 2026 baseline for the earlier
+portfolio version. They are historical evidence, not a claim that the refreshed page still has those
+source hashes. `tools/verify-evidence.sh` checks that the historical append-only logs remain intact.
+Current page behaviour and the updated project/repository census are checked separately by the browser
+assertion suite and `.github/workflows/portfolio-checks.yml`.
+
+## Checking the historical numbers without a browser
+
+Every historical log digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes each evidence log's whole-file hash and the hash of every earlier section at the byte offset it was published at. It exits non-zero if any preserved historical section moves. The instrument was
 tested the same way as the others, on a copy of the tree: an extra byte on the end of `evidence/live.log`
 reddens that file's whole-file row and nothing else, with all five earlier section offsets still green —
 which is exactly the distinction append-only is drawing, since a section that ends earlier is untouched by
@@ -179,12 +186,10 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
   approved number is itself thirteen digits, so the row compares against the approved values instead of
   against a length. Six controls attack it: a spaced number in the contact block, a `tel:` link, a LinkedIn
   profile, an off-list WhatsApp number, a second WhatsApp link beside the approved one, and an unapproved
-  `mailto:`. The row still refuses a `tel:` link and any of `linkedin|facebook|instagram|twitter|tiktok`.
-- **No LinkedIn.** There is no LinkedIn profile for me to link, so a row asserting its absence would be
-  vacuous on its own; the refusal lives inside A14 and is armed by `c14c`, which adds one and turns the row
-  red.
+  `mailto:`. The row still refuses a `tel:` link, any second social profile, and any social profile other than the exact confirmed LinkedIn URL.
+- **LinkedIn is now confirmed.** The exact profile URL supplied by the owner is included in the contact section and structured profile metadata. A14 permits only that exact LinkedIn URL; its `c14c` control now adds an unapproved Instagram profile and must turn the row red.
 - **Private repositories are not linked.** Two cards say plainly that the source is private and
-  available on request. A13 is an allow-list of the six public repositories, verified by fetching each
+  available on request. A13 is an allow-list of eight public project repositories across the two GitHub accounts, verified by fetching each
   one, rather than a deny-list — naming the private slugs in a public file would disclose that they
   exist. The row collects links under `github.com/john-nelsongreat/` only, which is the population the
   claim is about; a link to someone else's repository is not a disclosure of mine. That scope was
@@ -194,6 +199,16 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
   Excel training course where I learnt it (Ibida Global Tech — no dates, certificate, grade or project
   count is claimed for it, because none were recorded). The page says no metrics were fabricated rather
   than implying a track record.
+
+## Portfolio catalogue on this branch
+
+The proposed portfolio contains ten projects: Northgate Cycle Works, Ridgeway Quote Form, Crestline Property
+Management, Retail Performance Analysis, BugPilot 1.x, Tabelform, Cognitive Performance Score, Accelerate,
+ACME Workshop and Survey Platform Rebuild. Eight public project repositories are linked across
+`john-nelsongreat` and `greatnelsonjohn`; private source remains clearly labelled and is not linked as if it
+were public. BugPilot 2.0 is distinguished from the public V1 reference. The secondary GitHub profile is
+linked as the current development account. The owner-confirmed LinkedIn profile is included in the proposed
+contact section. These changes remain on the feature branch until the pull request is accepted and merged.
 
 ## Files
 
@@ -207,7 +222,7 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
 | `tests/_cNN/` | the control copies — build output, gitignored |
 | `tools/verify.sh` | one viewport per run, digest-pinned |
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
-| `tools/verify-evidence.sh` | re-derives every digest this page cites, from the bytes on disk |
+| `tools/verify-evidence.sh` | re-derives preserved historical evidence-log digests; current behaviour is checked in CI |
 | `tools/mutation-matrix.py` | the control copies, the kill list, and the append-only log writer |
 | `evidence/verify.log` | seven dated three-width harness runs, append-only |
 | `evidence/live.log` | six dated runs against the deployed URL, served digests included, the newest grading the page the site serves |

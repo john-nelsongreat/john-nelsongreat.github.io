@@ -1,0 +1,60 @@
+name: Portfolio checks
+
+on:
+  push:
+    branches: [main, 'portfolio/**']
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Chrome
+        id: chrome
+        uses: browser-actions/setup-chrome@v1
+
+      - name: Configure browser path
+        run: echo "CHROME_BIN=${{ steps.chrome.outputs.chrome-path }}" >> "$GITHUB_ENV"
+
+      - name: Verify preserved historical evidence
+        run: bash tools/verify-evidence.sh
+
+      - name: Verify desktop, tablet and mobile layouts
+        run: |
+          bash tools/verify.sh 1440 900
+          bash tools/verify.sh 768 1024
+          bash tools/verify.sh 390 844
+
+      - name: Prove assertions detect regressions
+        run: python tools/mutation-matrix.py
+
+      - name: Capture desktop and mobile review renders
+        run: |
+          mkdir -p artifacts
+          PROFILE="$(mktemp -d)"
+          "$CHROME_BIN" --headless=new --disable-gpu --no-sandbox --disable-extensions \
+            --hide-scrollbars --allow-file-access-from-files \
+            --user-data-dir="$PROFILE/desktop" --virtual-time-budget=20000 \
+            --window-size=1440,9000 --screenshot=artifacts/portfolio-desktop.png \
+            "file://$GITHUB_WORKSPACE/index.html?capture=1"
+          "$CHROME_BIN" --headless=new --disable-gpu --no-sandbox --disable-extensions \
+            --hide-scrollbars --allow-file-access-from-files \
+            --user-data-dir="$PROFILE/mobile" --virtual-time-budget=20000 \
+            --window-size=390,14000 --screenshot=artifacts/portfolio-mobile.png \
+            "file://$GITHUB_WORKSPACE/index.html?capture=1"
+
+      - name: Upload review renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-review-renders
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 3

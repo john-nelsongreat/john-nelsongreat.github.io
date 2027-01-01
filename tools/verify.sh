@@ -8,18 +8,35 @@
 # --hide-scrollbars is load-bearing, not cosmetic: a classic scrollbar takes
 # 15px out of the layout, so measuring with one and screenshotting without one
 # makes the verdict and the picture describe two different viewports.
-set -u
+set -euo pipefail
 
 HERE="$(cd "$(dirname "$0")/.." && pwd)"
-CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
-[ -x "$CHROME" ] || CHROME="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+CHROME="${CHROME_BIN:-}"
+if [ -z "$CHROME" ]; then
+  for candidate in google-chrome chromium chromium-browser chrome; do
+    CHROME="$(command -v "$candidate" 2>/dev/null || true)"
+    [ -n "$CHROME" ] && break
+  done
+fi
+if [ -z "$CHROME" ]; then
+  CHROME="/c/Program Files/Google/Chrome/Application/chrome.exe"
+  [ -x "$CHROME" ] || CHROME="/c/Program Files (x86)/Microsoft/Edge/Application/msedge.exe"
+fi
+if [ ! -x "$CHROME" ]; then
+  echo "No Chrome/Chromium executable found. Set CHROME_BIN to its full path." >&2
+  exit 127
+fi
 
 WIDTH="${1:-1440}"
 HEIGHT="${2:-900}"
 TARGET="${3:-../index.html}"
 
-WINPATH="$(printf '%s' "$HERE" | sed 's#^/\([a-z]\)/#\U\1:/#')"
-URL="file:///${WINPATH}/tests/check.html"
+if [[ "$HERE" =~ ^/[a-zA-Z]/ ]]; then
+  WINPATH="$(printf '%s' "$HERE" | sed 's#^/\([a-z]\)/#\U\1:/#')"
+  URL="file:///${WINPATH}/tests/check.html"
+else
+  URL="file://${HERE}/tests/check.html"
+fi
 
 PROF="$(mktemp -d)"
 trap 'rm -rf "$PROF"' EXIT
