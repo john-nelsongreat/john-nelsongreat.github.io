@@ -4,10 +4,11 @@ My own site: one HTML file, one stylesheet, one script. No framework, no build s
 analytics, no network request of any kind. It is the deployed source of
 <https://john-nelsongreat.github.io/>, so everything on it is a claim I have to be able to check.
 
-**What this is.** A personal portfolio. The projects listed are things I built. Two of them (Northgate
-Cycle Works, Ridgeway quote form) and two more (Crestline, Retail Performance Analysis) are
-demonstrations built around **fictional** businesses, and the retail dataset is **synthetic** — the page
-says so in each of those cards rather than leaving the reader to guess.
+**What this is.** A recruiter-facing portfolio of ten projects: eight project cards plus two featured
+projects. It covers frontend engineering, data analysis, software testing and an in-progress Flask
+platform rebuild. Demonstration businesses are labelled fictional, and the retail dataset is labelled
+synthetic. BugPilot 1.x is linked as a public reference; BugPilot 2.0 is developed separately on the
+owner's newer GitHub account.
 
 ## Run it
 
@@ -29,14 +30,14 @@ describes two different viewports.
 
 ## What is asserted
 
-Twenty rows, each printing what it measured.
+Twenty rows, each printing what it measured. The current project census is two featured projects plus eight cards (ten titled projects total).
 
 | row | what it refuses to let rot |
 | --- | --- |
 | A01 | a missing `width=device-width`, which hands a phone a ~980 px virtual window |
 | A02 | anything pushing the document wider than the window |
 | A03 | a container butting up against the glass: every inset container is censused |
-| A04 | a project silently disappearing from the census (2 featured + 6 cards + 8 titles) |
+| A04 | a project silently disappearing from the census (2 featured + 8 cards + 10 titles) |
 | A05 | a phone user with no way to reach the nav, and a stale open state at desktop width |
 | A06 | a keyboard user with no visible position — and requires the focus to have actually landed |
 | A07 | any visible link or button under 44 px tall |
@@ -45,7 +46,7 @@ Twenty rows, each printing what it measured.
 | A10 | a heading scale pinned in pixels instead of tracking the viewport |
 | A11 | landmarks going missing and the skip link ceasing to be the first stop |
 | A12 | the metadata a search engine and a link unfolder actually read |
-| A13 | linking a repository that is not one of the six confirmed public sources |
+| A13 | linking a repository that is not one of the eight confirmed public project repositories |
 | A14 | a contact channel outside the approved set, which is one email and one WhatsApp number |
 | A15 | loading anything the repository did not ship |
 | A16 | presenting the synthetic dataset without labelling it synthetic |
@@ -54,11 +55,17 @@ Twenty rows, each printing what it measured.
 | A19 | the page needing JavaScript to be readable, which the colophon claims it does not |
 | A20 | Escape failing to close the menu |
 
-## Checking the published numbers without a browser
+## Historical verification record
 
-Every digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes the five
-graded-source hashes, each evidence log's whole-file hash and the hash of every earlier section at the byte
-offset it was published at. It prints 30 rows and exits non-zero if any of them moves. The instrument was
+The detailed digests and browser runs below are the preserved December 2026 baseline for the earlier
+portfolio version. They are historical evidence, not a claim that the refreshed page still has those
+source hashes. `tools/verify-evidence.sh` checks that the historical append-only logs remain intact.
+Current page behaviour and the updated project/repository census are checked separately by the browser
+assertion suite and `.github/workflows/portfolio-checks.yml`.
+
+## Checking the historical numbers without a browser
+
+Every historical log digest quoted below is reproducible with `bash tools/verify-evidence.sh`, which recomputes each evidence log's whole-file hash and the hash of every earlier section at the byte offset it was published at. It exits non-zero if any preserved historical section moves. The instrument was
 tested the same way as the others, on a copy of the tree: an extra byte on the end of `evidence/live.log`
 reddens that file's whole-file row and nothing else, with all five earlier section offsets still green —
 which is exactly the distinction append-only is drawing, since a section that ends earlier is untouched by
@@ -107,7 +114,7 @@ card — graded `index.html dc6a92b62a4d6868`; the third — after the retail ca
 claim to the money figures and dropped SQL from its stack — graded `index.html 827c18f2f550d6af`; the fourth —
 after the approved WhatsApp number and the Ibida training entry went in and A14 became an allow-list — graded
 `index.html 98bb6792c6bc98c1`; the fifth — after that project was renamed to Tabelform, its repository became
-public and A13's allow-list grew to six slugs — graded `index.html c58c5d950ba4d48a`; the sixth — after the
+public and A13's allow-list was later expanded for the refreshed eight-repository project set — graded `index.html c58c5d950ba4d48a`; the sixth — after the
 Tabelform card gained its `https://john-nelsongreat.github.io/tabelform/` live-demo link — graded
 `index.html c774aae243a89d63`; the seventh — after the Crestline, Northgate and Ridgeway cards each gained a
 live-demo link to their Pages deployments — graded `index.html 17952110ee0a20b6`. The first three ran 22
@@ -195,6 +202,16 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
   count is claimed for it, because none were recorded). The page says no metrics were fabricated rather
   than implying a track record.
 
+## Current portfolio catalogue
+
+The live portfolio now presents ten projects: Northgate Cycle Works, Ridgeway Quote Form, Crestline Property
+Management, Retail Performance Analysis, BugPilot 1.x, Tabelform, Cognitive Performance Score, Accelerate,
+ACME Workshop and Survey Platform Rebuild. Eight public project repositories are linked across
+`john-nelsongreat` and `greatnelsonjohn`; private source remains clearly labelled and is not linked as if it
+were public. BugPilot 2.0 is distinguished from the public V1 reference. The secondary GitHub profile is
+linked as the current development account. LinkedIn remains intentionally absent until the exact profile URL
+is confirmed.
+
 ## Files
 
 | path | what it is |
@@ -207,7 +224,7 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
 | `tests/_cNN/` | the control copies — build output, gitignored |
 | `tools/verify.sh` | one viewport per run, digest-pinned |
 | `tools/verify-live.sh` | the same assertions against the deployed URL |
-| `tools/verify-evidence.sh` | re-derives every digest this page cites, from the bytes on disk |
+| `tools/verify-evidence.sh` | re-derives preserved historical evidence-log digests; current behaviour is checked in CI |
 | `tools/mutation-matrix.py` | the control copies, the kill list, and the append-only log writer |
 | `evidence/verify.log` | seven dated three-width harness runs, append-only |
 | `evidence/live.log` | six dated runs against the deployed URL, served digests included, the newest grading the page the site serves |
