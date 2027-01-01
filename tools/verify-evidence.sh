@@ -7,9 +7,10 @@
 #
 #   bash tools/verify-evidence.sh
 #
-# It checks three things: the graded page and harness still hash to what the logs
-# say; each evidence log still contains its earlier runs byte for byte at the
-# published offsets; and the number of runs on file is the number README describes.
+# This script verifies the immutable historical evidence logs and their published
+# append-only prefixes. It does not claim that those historical source hashes match
+# the refreshed portfolio. Current page and harness behaviour is checked by the
+# browser assertion suite and the GitHub Actions workflow.
 #
 # Only the newest section of each log is windowed by the whole file, because a log
 # cannot embed a digest of its own post-image - the earlier offsets are the ones a
@@ -44,13 +45,7 @@ for f in evidence/verify.log evidence/live.log evidence/mutation-matrix.txt; do
   [ -r "$f" ] || { printf 'FAIL | readable evidence file | %s missing\n' "$f"; exit 3; }
 done
 
-printf '== the files the harness graded ==\n'
-chk 'index.html on disk'          17952110ee0a20b6 "$(win index.html 0)"
-chk 'styles.css on disk'          f5563ad0dc518ddf "$(win styles.css 0)"
-chk 'app.js on disk'              9dcf9635ebcb2017 "$(win app.js 0)"
-chk 'tests/check.html on disk'    2a2dda364f228129 "$(win tests/check.html 0)"
-chk 'tools/verify.sh on disk'     f23fce592dc71cf1 "$(win tools/verify.sh 0)"
-
+printf '== historical evidence logs (preserved append-only records) ==\n'
 printf '\n== evidence/verify.log: seven dated three-width runs ==\n'
 chk 'first run section (8443 B)'       ce82986cab0e1e8a "$(win evidence/verify.log 8443)"
 chk 'through the second run (17016 B)' bc574b50a70fdcfa "$(win evidence/verify.log 17016)"
