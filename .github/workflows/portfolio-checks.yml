@@ -44,12 +44,12 @@ jobs:
             --hide-scrollbars --allow-file-access-from-files \
             --user-data-dir="$PROFILE/desktop" --virtual-time-budget=20000 \
             --window-size=1440,9000 --screenshot=artifacts/portfolio-desktop.png \
-            "file://$GITHUB_WORKSPACE/index.html"
+            "file://$GITHUB_WORKSPACE/index.html?capture=1"
           "$CHROME_BIN" --headless=new --disable-gpu --no-sandbox --disable-extensions \
             --hide-scrollbars --allow-file-access-from-files \
             --user-data-dir="$PROFILE/mobile" --virtual-time-budget=20000 \
             --window-size=390,14000 --screenshot=artifacts/portfolio-mobile.png \
-            "file://$GITHUB_WORKSPACE/index.html"
+            "file://$GITHUB_WORKSPACE/index.html?capture=1"
 
       - name: Upload review renders
         uses: actions/upload-artifact@v4
