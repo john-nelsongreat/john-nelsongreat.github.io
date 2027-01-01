@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>John-Nelson Great Chimkarilam — Software Developer &amp; Data Analysis</title>
-<meta name="description" content="Portfolio of John-Nelson Great Chimkarilam, a software developer and data analyst in Port Harcourt, Nigeria: web and mobile applications, data processing and automated testing, with the verification behind each project.">
+<title>John-Nelson Great Chimkarilam — Software Developer &amp; Data Analyst</title>
+<meta name="description" content="Portfolio of John-Nelson Great Chimkarilam, a computer science student and software developer in Port Harcourt, Nigeria. Explore frontend applications, Python and Excel data analysis, and verification-led engineering projects.">
 <meta name="author" content="John-Nelson Great Chimkarilam">
 <link rel="canonical" href="https://john-nelsongreat.github.io/">
 <meta name="theme-color" content="#14252e">
 <meta property="og:type" content="website">
 <meta property="og:title" content="John-Nelson Great Chimkarilam — Software Developer">
-<meta property="og:description" content="Web development, data analysis and software testing. Eight projects, each with the checks that graded it.">
+<meta property="og:description" content="Frontend engineering, data analysis and software testing. Ten projects with live demos, source repositories and evidence-led descriptions.">
 <meta property="og:url" content="https://john-nelsongreat.github.io/">
 <meta property="og:image" content="https://john-nelsongreat.github.io/assets/og-cover.jpg">
 <meta property="og:image:width" content="1200">
@@ -26,7 +26,7 @@
   "name": "John-Nelson Great Chimkarilam",
   "jobTitle": "Software Developer",
   "url": "https://john-nelsongreat.github.io/",
-  "sameAs": ["https://github.com/john-nelsongreat"],
+  "sameAs": ["https://github.com/john-nelsongreat", "https://github.com/greatnelsonjohn"],
   "email": "mailto:greatnelsonjohn21@gmail.com",
   "address": {"@type": "PostalAddress", "addressLocality": "Port Harcourt", "addressRegion": "Rivers State", "addressCountry": "NG"},
   "alumniOf": {"@type": "CollegeOrUniversity", "name": "Rivers State University"},
@@ -58,13 +58,10 @@
 <main id="top">
 
   <section class="hero wrap">
-    <p class="eyebrow">Software Developer · Web Development · Data Analysis</p>
+    <p class="eyebrow">Software Developer · Frontend Engineering · Python &amp; Data Analysis</p>
     <h1>I build applications, then I prove what they do.</h1>
     <p class="lede">
-      I am a computer science student in Port Harcourt, Nigeria, working across web development, data
-      processing and software testing. Every project on this page carries the checks that graded it —
-      assertion counts, test scores and the deliberately-broken copies used to prove those checks can
-      actually fail. Where something is unverified, I say so instead of smoothing it over.
+      I am a computer science student and software developer in Port Harcourt, Nigeria. I build responsive web applications, work with Python and Excel for data analysis, and use automated testing to check that software behaves as described. Explore selected projects, inspect their source where public, and try the live demonstrations.
     </p>
     <p class="cta">
       <a class="btn btn-primary" href="#work">See the work</a>
@@ -72,9 +69,9 @@
       <a class="btn" href="https://github.com/john-nelsongreat">GitHub</a>
     </p>
     <dl class="ledger">
-      <div><dt>Projects here</dt><dd>8</dd></div>
-      <div><dt>Public repositories</dt><dd>6</dd></div>
-      <div><dt>Live applications</dt><dd>1</dd></div>
+      <div><dt>Projects here</dt><dd>10</dd></div>
+      <div><dt>Public project repositories</dt><dd>8</dd></div>
+      <div><dt>Live demos</dt><dd>7</dd></div>
       <div><dt>This page</dt><dd>no framework, no build step, no analytics</dd></div>
     </dl>
   </section>
@@ -179,14 +176,10 @@
           <div class="card-body">
             <h3>BugPilot</h3>
             <p>
-              A local-first bug tracker and debugging assistant that runs entirely in the browser. No
-              account, no backend, no cloud database, no telemetry, no AI API — reports stay in the
-              browser's own storage and the assistant analyses pasted error text in the page. A read-only
-              audit of the deployed site found a horizontal-scroll defect and a route title that did not
-              update; both were fixed and re-audited.
+              The public BugPilot 1.x reference is a local-first bug tracker and debugging assistant. It includes report capture and triage, JSON import/export, a rule-based debugging assistant, and browser-based code analysis with disclosed coverage and upload limits. It runs locally in the browser; it does not claim a hosted backend or automatic fix verification. BugPilot 2.0 is a separate, actively developed project on my newer GitHub account.
             </p>
             <p class="evidence">CI gates lint, tests and the production build · a separate workflow checks the live site</p>
-            <p class="links"><a href="https://bugpilot-lac.vercel.app">Live demo</a> <span aria-hidden="true">·</span> <a href="https://github.com/john-nelsongreat/bugpilot">Repository</a> <span aria-hidden="true">·</span> React · TypeScript · Vite</p>
+            <p class="links"><a href="https://bugpilot-lac.vercel.app">Live demo</a> <span aria-hidden="true">·</span> <a href="https://github.com/greatnelsonjohn/bugpilot">Public V1 repository</a> <span aria-hidden="true">·</span> <a href="https://github.com/greatnelsonjohn">V2 development profile</a> <span aria-hidden="true">·</span> React · TypeScript · Vite</p>
           </div>
         </article>
 
@@ -235,6 +228,36 @@
             <p class="links">Expo · React Native · TypeScript <span aria-hidden="true">·</span> <span class="private">repository is private — no public screenshot</span></p>
           </div>
         </article>
+        <article class="card">
+          <div class="card-body">
+            <p class="kicker">React storefront · responsive commerce UI</p>
+            <h3>ACME Workshop</h3>
+            <p>
+              A full storefront demonstration built with React, TypeScript, Vite, React Router and
+              Tailwind CSS. It includes product search and filtering, product-detail routes, a
+              persistent cart, journal pages and a checkout demonstration. The checkout is a
+              simulation: no real orders or payments are processed. Two complete visual versions
+              can be switched from the live site.
+            </p>
+            <p class="evidence">47 documented browser smoke checks · 12 products · 16 content routes · V1/V2 visual switch</p>
+            <p class="links"><a href="https://john-nelsongreat.github.io/acme/">Live demo</a> <span aria-hidden="true">·</span> <a href="https://github.com/john-nelsongreat/acme">Repository</a> <span aria-hidden="true">·</span> React · TypeScript · Vite · Tailwind CSS</p>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-body">
+            <p class="kicker">Python · Flask · project in progress</p>
+            <h3>Survey Platform Rebuild</h3>
+            <p>
+              A staged rebuild of a survey and response-management platform. The public repository
+              documents the Flask application factory, SQLAlchemy data layer, SQLite development
+              foundation, authentication groundwork and survey workflow foundation. This is an
+              active foundation-stage project, not a finished production survey service.
+            </p>
+            <p class="evidence">Four-stage rebuild plan · functional specification · implementation status documented in the repository</p>
+            <p class="links"><a href="https://github.com/john-nelsongreat/SURVEY">Repository</a> <span aria-hidden="true">·</span> Python · Flask · SQLAlchemy · SQLite</p>
+          </div>
+        </article>
       </div>
     </div>
   </section>
@@ -266,7 +289,8 @@
         <div><dt>Based in</dt><dd>Port Harcourt, Rivers State, Nigeria</dd></div>
         <div><dt>Studying</dt><dd>B.Sc. Computer Science, Rivers State University, 2023–2027 (expected)</dd></div>
         <div><dt>Work-ready</dt><dd>Remote; open to contract and entry-level roles</dd></div>
-        <div><dt>Code</dt><dd><a href="https://github.com/john-nelsongreat">github.com/john-nelsongreat</a></dd></div>
+        <div><dt>Portfolio and public projects</dt><dd><a href="https://github.com/john-nelsongreat">github.com/john-nelsongreat</a></dd></div>
+        <div><dt>Current development account</dt><dd><a href="https://github.com/greatnelsonjohn">github.com/greatnelsonjohn</a></dd></div>
       </dl>
     </div>
   </section>
@@ -357,6 +381,7 @@
           <li><span class="label">Email</span> <a href="mailto:greatnelsonjohn21@gmail.com">greatnelsonjohn21@gmail.com</a></li>
           <li><span class="label">WhatsApp</span> <a href="https://wa.me/2348078709380">+234 807 870 9380</a></li>
           <li><span class="label">GitHub</span> <a href="https://github.com/john-nelsongreat">github.com/john-nelsongreat</a></li>
+          <li><span class="label">Development GitHub</span> <a href="https://github.com/greatnelsonjohn">github.com/greatnelsonjohn</a></li>
           <li><span class="label">Location</span> Port Harcourt, Rivers State, Nigeria</li>
         </ul>
       </div>
