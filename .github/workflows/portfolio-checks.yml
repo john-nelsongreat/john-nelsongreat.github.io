@@ -35,3 +35,26 @@ jobs:
 
       - name: Prove assertions detect regressions
         run: python tools/mutation-matrix.py
+
+      - name: Capture desktop and mobile review renders
+        run: |
+          mkdir -p artifacts
+          PROFILE="$(mktemp -d)"
+          "$CHROME_BIN" --headless=new --disable-gpu --no-sandbox --disable-extensions \
+            --hide-scrollbars --allow-file-access-from-files \
+            --user-data-dir="$PROFILE/desktop" --virtual-time-budget=20000 \
+            --window-size=1440,9000 --screenshot=artifacts/portfolio-desktop.png \
+            "file://$GITHUB_WORKSPACE/index.html"
+          "$CHROME_BIN" --headless=new --disable-gpu --no-sandbox --disable-extensions \
+            --hide-scrollbars --allow-file-access-from-files \
+            --user-data-dir="$PROFILE/mobile" --virtual-time-budget=20000 \
+            --window-size=390,14000 --screenshot=artifacts/portfolio-mobile.png \
+            "file://$GITHUB_WORKSPACE/index.html"
+
+      - name: Upload review renders
+        uses: actions/upload-artifact@v4
+        with:
+          name: portfolio-review-renders
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 3
