@@ -64,7 +64,7 @@
     return r.width > 0 && r.height > 0;
   }
 
-  /* The six repositories that are public on GitHub, verified by fetching each one.
+  /* The eight public project repositories across the two owner accounts, verified by fetching each one.
      A13 is an allow-list rather than a deny-list on purpose: writing the private
      slugs into a published file would disclose that they exist, which is the thing
      the row is meant to protect. */
@@ -98,14 +98,14 @@
       'containers=' + wraps.length + ' worstLeft=' + Math.round(worstInset) +
       ' (gutter ' + win.getComputedStyle(de).getPropertyValue('--gutter').trim() + ')');
 
-    // A04 - the project census. Eight projects are claimed; a card that silently
+    // A04 - the project census. Ten projects are claimed; a card that silently
     // drops off the page is the failure this row exists to catch.
     var features = [].slice.call(doc.querySelectorAll('.feature'));
     var cards = [].slice.call(doc.querySelectorAll('.card'));
     var titles = [].slice.call(doc.querySelectorAll('.feature h3, .card h3')).map(function (h) {
       return h.textContent.trim();
     });
-    record('A04', 'project census: 2 featured + 6 cards, all titled',
+    record('A04', 'project census: 2 featured + 8 cards, all titled',
       features.length === 2 && cards.length === 8 && titles.length === 10 &&
       titles.every(function (t) { return t.length > 2; }),
       'features=' + features.length + ' cards=' + cards.length + ' titles=' + titles.join(' | '));
