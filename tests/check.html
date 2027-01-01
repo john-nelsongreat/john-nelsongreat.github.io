@@ -276,17 +276,20 @@
     var offListDigits = (squished.match(/\d{9,}/g) || [])
       .filter(function (d) { return d !== APPROVED_PHONE; });
     var telLinks = (html.match(/href=["']tel:/gi) || []).length;
-    var socialRe = /(linkedin|facebook|instagram|twitter|tiktok)\.com/i;
+    var socialLinks = [].slice.call(doc.querySelectorAll('a[href]')).map(function (a) { return a.getAttribute('href'); })
+      .filter(function (h) { return /(linkedin|facebook|instagram|twitter|tiktok)\.com/i.test(h); });
+    var APPROVED_LINKEDIN = 'https://www.linkedin.com/in/john-nelson-great-chimkarilam-401956415';
+    var offListSocial = socialLinks.filter(function (h) { return h !== APPROVED_LINKEDIN; });
     var mailtos = (html.match(/mailto:[^"'?#\s]+/gi) || []);
     var offListMail = mailtos.filter(function (m) {
       return m.toLowerCase().indexOf(APPROVED_EMAIL) === -1;
     });
     record('A14', 'the published contact set is the approved one',
       waNumbers.length === 1 && offListWa.length === 0 && offListDigits.length === 0 &&
-      telLinks === 0 && !socialRe.test(html) && mailtos.length >= 1 && offListMail.length === 0,
+      telLinks === 0 && socialLinks.length === 1 && offListSocial.length === 0 && mailtos.length >= 1 && offListMail.length === 0,
       'waLinks=' + waNumbers.length + ' waNumber=' + (waNumbers[0] || 'none') +
       ' offListDigits=' + offListDigits.length + ' telLinks=' + telLinks +
-      ' social=' + socialRe.test(html) + ' mailtoCount=' + mailtos.length +
+      ' socialLinks=' + socialLinks.length + ' offListSocial=' + offListSocial.length + ' mailtoCount=' + mailtos.length +
       ' offListMailto=' + offListMail.length + ' bodyChars=' + text.trim().length);
 
     // A15 - the page loads nothing it did not ship. No CDN, no web font, no analytics.
