@@ -97,7 +97,7 @@ CONTROLS = [
      '<a class="skiplink" href="#work">Skip to the work</a>', "A11"),
     ("c12", "the title runs past the length a search result will display",
      1440, 900, "index.html",
-     "<title>John-Nelson Great Chimkarilam — Software Developer &amp; Data Analysis</title>",
+     "<title>John-Nelson Great Chimkarilam — Software Developer &amp; Data Analyst</title>",
      "<title>John-Nelson Great Chimkarilam — Software Developer, Web Development and Data Analysis in Port Harcourt, Nigeria</title>",
      "A12"),
     ("c13", "a private repository is linked as though it were public",
