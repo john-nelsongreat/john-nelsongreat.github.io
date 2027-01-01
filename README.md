@@ -191,7 +191,7 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
   vacuous on its own; the refusal lives inside A14 and is armed by `c14c`, which adds one and turns the row
   red.
 - **Private repositories are not linked.** Two cards say plainly that the source is private and
-  available on request. A13 is an allow-list of the six public repositories, verified by fetching each
+  available on request. A13 is an allow-list of eight public project repositories across the two GitHub accounts, verified by fetching each
   one, rather than a deny-list — naming the private slugs in a public file would disclose that they
   exist. The row collects links under `github.com/john-nelsongreat/` only, which is the population the
   claim is about; a link to someone else's repository is not a disclosure of mine. That scope was
