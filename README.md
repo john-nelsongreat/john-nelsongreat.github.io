@@ -47,7 +47,7 @@ Twenty rows, each printing what it measured. The current project census is two f
 | A11 | landmarks going missing and the skip link ceasing to be the first stop |
 | A12 | the metadata a search engine and a link unfolder actually read |
 | A13 | linking a repository that is not one of the eight confirmed public project repositories |
-| A14 | a contact channel outside the approved set, which is one email and one WhatsApp number |
+| A14 | a contact channel outside the approved set: one email, one WhatsApp number and the confirmed LinkedIn profile |
 | A15 | loading anything the repository did not ship |
 | A16 | presenting the synthetic dataset without labelling it synthetic |
 | A17 | an uncaught error during the driven interactions |
@@ -186,10 +186,8 @@ three graded files, append the section, and re-pin `tools/verify-evidence.sh`; t
   approved number is itself thirteen digits, so the row compares against the approved values instead of
   against a length. Six controls attack it: a spaced number in the contact block, a `tel:` link, a LinkedIn
   profile, an off-list WhatsApp number, a second WhatsApp link beside the approved one, and an unapproved
-  `mailto:`. The row still refuses a `tel:` link and any of `linkedin|facebook|instagram|twitter|tiktok`.
-- **No LinkedIn.** There is no LinkedIn profile for me to link, so a row asserting its absence would be
-  vacuous on its own; the refusal lives inside A14 and is armed by `c14c`, which adds one and turns the row
-  red.
+  `mailto:`. The row still refuses a `tel:` link, any second social profile, and any social profile other than the exact confirmed LinkedIn URL.
+- **LinkedIn is now confirmed.** The exact profile URL supplied by the owner is included in the contact section and structured profile metadata. A14 permits only that exact LinkedIn URL; its `c14c` control now adds an unapproved Instagram profile and must turn the row red.
 - **Private repositories are not linked.** Two cards say plainly that the source is private and
   available on request. A13 is an allow-list of eight public project repositories across the two GitHub accounts, verified by fetching each
   one, rather than a deny-list — naming the private slugs in a public file would disclose that they
@@ -209,8 +207,7 @@ Management, Retail Performance Analysis, BugPilot 1.x, Tabelform, Cognitive Perf
 ACME Workshop and Survey Platform Rebuild. Eight public project repositories are linked across
 `john-nelsongreat` and `greatnelsonjohn`; private source remains clearly labelled and is not linked as if it
 were public. BugPilot 2.0 is distinguished from the public V1 reference. The secondary GitHub profile is
-linked as the current development account. LinkedIn remains intentionally absent until the exact profile URL
-is confirmed.
+linked as the current development account. The confirmed LinkedIn profile is linked in the contact section.
 
 ## Files
 
