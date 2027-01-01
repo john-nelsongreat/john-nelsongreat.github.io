@@ -481,6 +481,16 @@ section.wrap { padding: clamp(2.5rem, 6vw, 4.5rem) 0 }
 html.js .reveal { opacity: 0; transform: translateY(10px) }
 html.js .reveal.in { opacity: 1; transform: none; transition: opacity .28s ease-out, transform .28s ease-out }
 
+/* ---------- phone header and actions ---------- */
+
+@media (max-width: 719px) {
+  .bar-in { gap: .75rem }
+  .mark { font-size: .9rem; gap: .45rem; min-width: 0 }
+  .mark-init { width: 30px; height: 30px; flex: 0 0 auto }
+  .menu-btn { margin-left: auto; flex: 0 0 auto; padding-inline: .7rem }
+  .cta .btn { padding-inline: .82rem }
+}
+
 /* ---------- tablet ---------- */
 
 @media (min-width: 720px) {
