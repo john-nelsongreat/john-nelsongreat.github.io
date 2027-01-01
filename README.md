@@ -114,7 +114,7 @@ card — graded `index.html dc6a92b62a4d6868`; the third — after the retail ca
 claim to the money figures and dropped SQL from its stack — graded `index.html 827c18f2f550d6af`; the fourth —
 after the approved WhatsApp number and the Ibida training entry went in and A14 became an allow-list — graded
 `index.html 98bb6792c6bc98c1`; the fifth — after that project was renamed to Tabelform, its repository became
-public and A13's allow-list was later expanded for the refreshed eight-repository project set — graded `index.html c58c5d950ba4d48a`; the sixth — after the
+public and A13's allow-list grew to six slugs — graded `index.html c58c5d950ba4d48a`; the sixth — after the
 Tabelform card gained its `https://john-nelsongreat.github.io/tabelform/` live-demo link — graded
 `index.html c774aae243a89d63`; the seventh — after the Crestline, Northgate and Ridgeway cards each gained a
 live-demo link to their Pages deployments — graded `index.html 17952110ee0a20b6`. The first three ran 22
